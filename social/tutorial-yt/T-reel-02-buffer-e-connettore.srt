@@ -1,0 +1,165 @@
+1
+00:00:00,600 --> 00:00:03,416
+Claude sa già salvare i video su GitHub.
+
+2
+00:00:03,466 --> 00:00:09,006
+Ora gli diamo il modo di pubblicarli:
+Buffer, che programma i post sui social,
+
+3
+00:00:09,056 --> 00:00:12,446
+e il connettore che permette
+a Claude di usarlo.
+
+4
+00:00:12,496 --> 00:00:17,103
+Attenzione: Instagram si collega
+solo come profilo professionale,
+
+5
+00:00:17,153 --> 00:00:18,680
+che è sempre pubblico.
+
+6
+00:00:19,230 --> 00:00:20,409
+Ricordi lo schema?
+
+7
+00:00:20,459 --> 00:00:22,798
+Claude monta il video con Remotion,
+
+8
+00:00:22,848 --> 00:00:27,304
+GitHub lo rende raggiungibile da
+un indirizzo, Buffer lo pubblica.
+
+9
+00:00:27,354 --> 00:00:29,830
+GitHub è pronto: oggi tocca a Buffer.
+
+10
+00:00:31,080 --> 00:00:32,462
+Apri buffer.com.
+
+11
+00:00:32,512 --> 00:00:35,772
+Ai cookie puoi premere Rifiuta tutto.
+
+12
+00:00:35,822 --> 00:00:39,530
+Scrivi la tua email e premi Inizia gratis.
+
+13
+00:00:39,580 --> 00:00:43,230
+Crea la password, poi premi Let's start.
+
+14
+00:00:43,280 --> 00:00:46,302
+Rispondi alle domande come
+preferisci e premi Continue:
+
+15
+00:00:46,352 --> 00:00:48,090
+le risposte non cambiano niente.
+
+16
+00:00:48,640 --> 00:00:50,188
+Ora il canale social.
+
+17
+00:00:50,238 --> 00:00:55,590
+In Connect channels premi l'icona del
+tuo social: qui usiamo Instagram.
+
+18
+00:00:55,640 --> 00:00:59,390
+Scegli Professional e premi
+Connect to Instagram.
+
+19
+00:00:59,440 --> 00:01:03,175
+Buffer ti chiede di controllare
+con quale profilo sei dentro:
+
+20
+00:01:03,225 --> 00:01:06,030
+premi Open Instagram e
+accedi a quello giusto.
+
+21
+00:01:06,580 --> 00:01:11,312
+Se il profilo è personale, Instagram
+propone di passare a uno professionale:
+
+22
+00:01:11,362 --> 00:01:12,130
+premi Cambia.
+
+23
+00:01:12,180 --> 00:01:17,230
+Scegli Creator, premi Avanti,
+scegli una categoria e premi Fine.
+
+24
+00:01:17,280 --> 00:01:20,830
+Nella pagina dei permessi
+per Buffer premi Consenti.
+
+25
+00:01:20,880 --> 00:01:24,530
+Torni su Buffer: premi
+Yes, Finish Connection.
+
+26
+00:01:25,080 --> 00:01:27,447
+Manca il collegamento con Claude.
+
+27
+00:01:27,497 --> 00:01:31,330
+Nell'app Claude apri
+Impostazioni e premi Connettori.
+
+28
+00:01:31,380 --> 00:01:35,630
+Premi il più, poi Esplora
+connettori, e cerca buffer.
+
+29
+00:01:35,680 --> 00:01:40,030
+Premi Connetti, e nella pagina
+di Buffer premi Connect.
+
+30
+00:01:40,080 --> 00:01:40,871
+Ora la prova:
+
+31
+00:01:40,921 --> 00:01:45,655
+nella sessione del video precedente
+chiedi di elencare i canali di Buffer,
+
+32
+00:01:45,705 --> 00:01:46,819
+senza creare post.
+
+33
+00:01:46,869 --> 00:01:49,470
+Se Claude mostra il tuo profilo, è fatto.
+
+34
+00:01:50,020 --> 00:01:51,440
+Buffer è collegato.
+
+35
+00:01:51,490 --> 00:01:55,462
+Nella prossima tappa Claude
+monta il tuo primo reel.
+
+36
+00:01:55,512 --> 00:01:57,009
+Il resto è su Didea.
+
+37
+00:01:57,059 --> 00:01:57,550
+Gratis.

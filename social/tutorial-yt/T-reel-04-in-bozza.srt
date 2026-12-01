@@ -1,0 +1,83 @@
+1
+00:00:00,600 --> 00:00:03,532
+Il reel è online: ora
+lo passiamo a Buffer.
+
+2
+00:00:03,582 --> 00:00:07,692
+Claude crea una bozza, tu la
+controlli e decidi quando esce.
+
+3
+00:00:07,742 --> 00:00:09,010
+Circa dieci minuti.
+
+4
+00:00:09,560 --> 00:00:13,928
+Nello schema siamo qui: Buffer prende
+il video dall'indirizzo di GitHub.
+
+5
+00:00:13,978 --> 00:00:17,610
+Il primo lo teniamo in bozza,
+così lo guardi prima che esca.
+
+6
+00:00:18,860 --> 00:00:22,705
+Nella stessa sessione incolla
+il prompt della lezione.
+
+7
+00:00:22,755 --> 00:00:27,610
+Claude chiede il permesso di usare
+Buffer: premi Consenti una volta.
+
+8
+00:00:27,660 --> 00:00:32,942
+Dopo poco risponde fatto: la bozza è in
+Buffer, con il video e una didascalia.
+
+9
+00:00:32,992 --> 00:00:38,000
+Se Buffer non riesce a leggere il video,
+Claude aspetta e riprova da solo.
+
+10
+00:00:38,550 --> 00:00:43,100
+Ora apri Buffer nel browser e
+premi la bozza in Latest Drafts.
+
+11
+00:00:43,150 --> 00:00:46,521
+Si apre Edit Draft: qui puoi
+cambiare la didascalia.
+
+12
+00:00:46,571 --> 00:00:50,600
+Per scegliere quando esce, apri
+la tendina accanto a Schedule.
+
+13
+00:00:50,650 --> 00:00:54,100
+Scegli il giorno e l'ora, poi premi Done.
+
+14
+00:00:54,150 --> 00:00:56,470
+Il post è in coda, con data e ora.
+
+15
+00:00:57,020 --> 00:00:58,543
+Il reel è in coda.
+
+16
+00:00:58,593 --> 00:01:03,350
+Nell'ultima tappa Claude lo
+fa da solo, ogni settimana.
+
+17
+00:01:03,400 --> 00:01:05,098
+Il resto è su Didea.
+
+18
+00:01:05,148 --> 00:01:05,710
+Gratis.
