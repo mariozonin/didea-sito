@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come far pubblicare a Claude un reel ogni settimana | Didea</title>
+<meta name="description" content="Cinque tappe con un video ciascuna: Claude monta il reel con Remotion, GitHub lo pubblica e Buffer lo mette in coda sui tuoi social. Tutto dal telefono, senza programmare.">
+<meta property="og:title" content="Come far pubblicare a Claude un reel ogni settimana">
+<meta property="og:description" content="Cinque tappe, cinque video: un reel nuovo ogni settimana, in coda sui tuoi social.">
+<meta property="og:image" content="https://didea.it/img/og.png">
+<meta property="og:url" content="https://didea.it/guide/reel-automatici-claude/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Didea">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://didea.it/guide/reel-automatici-claude/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Come far pubblicare a Claude un reel ogni settimana",
+   "description": "Cinque tappe e cinque video: Claude monta il reel con Remotion, GitHub lo pubblica e Buffer lo mette in coda sui tuoi social, tutto dal telefono.",
+   "inLanguage": "it",
+   "datePublished": "2026-12-01",
+   "dateModified": "2026-12-01",
+   "mainEntityOfPage": "https://didea.it/guide/reel-automatici-claude/",
+   "image": "https://didea.it/img/guide/reel/tappa-1.webp",
+   "author": {
+    "@id": "https://didea.it/#org",
+    "@type": "Organization",
+    "name": "Didea Studio",
+    "url": "https://didea.it/"
+   },
+   "publisher": {
+    "@id": "https://didea.it/#org",
+    "@type": "Organization",
+    "name": "Didea Studio",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://didea.it/img/icon-512.png"
+    }
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Serve saper programmare?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Il codice lo scrive Claude; tu incolli i prompt, premi i pulsanti e controlli il risultato."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Quanto costa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Serve un piano di Claude a pagamento, perché la scheda Code e le attività pianificate non ci sono nel piano gratuito. GitHub e il piano gratuito di Buffer bastano."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Il reel esce senza che lo controlli?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Il primo lo tieni in bozza e lo pubblichi tu. Con l'attività settimanale i reel vanno in coda su Buffer, dove puoi controllarli e cambiarli prima che escano."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Funziona anche con TikTok?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Buffer collega anche altri social, ma i passi di questa guida li abbiamo provati con Instagram."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Automatizza i tuoi social con Claude · Tappa 1: GitHub e Claude",
+   "description": "La base, una volta sola: un account GitHub, il repository dove Claude salva i video, l'app Claude sul repository, GitHub Pages per avere un indirizzo pubblico e la prima sessione nella scheda Code dell'app Claude.",
+   "thumbnailUrl": "https://didea.it/img/guide/reel/tappa-1.webp",
+   "uploadDate": "2026-12-01T18:45:00+01:00",
+   "duration": "PT2M41S",
+   "embedUrl": "https://www.youtube-nocookie.com/embed/9GgZj0xhBZs",
+   "contentUrl": "https://www.youtube.com/watch?v=9GgZj0xhBZs",
+   "inLanguage": "it"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Automatizza i tuoi social con Claude · Tappa 2: Buffer e il connettore",
+   "description": "Buffer è il servizio che programma i post sui social; il connettore permette a Claude di usarlo. Instagram si collega solo come profilo professionale, che è sempre pubblico.",
+   "thumbnailUrl": "https://didea.it/img/guide/reel/tappa-2.webp",
+   "uploadDate": "2026-12-01T18:45:00+01:00",
+   "duration": "PT2M00S",
+   "embedUrl": "https://www.youtube-nocookie.com/embed/bwJ-GV5gHpE",
+   "contentUrl": "https://www.youtube.com/watch?v=bwJ-GV5gHpE",
+   "inLanguage": "it"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Automatizza i tuoi social con Claude · Tappa 3: Il primo reel",
+   "description": "Claude monta un reel verticale con Remotion, lo salva su GitHub e ti dà l'indirizzo per guardarlo. Se qualcosa non ti piace, lo chiedi a parole.",
+   "thumbnailUrl": "https://didea.it/img/guide/reel/tappa-3.webp",
+   "uploadDate": "2026-12-01T18:45:00+01:00",
+   "duration": "PT1M16S",
+   "embedUrl": "https://www.youtube-nocookie.com/embed/oJVwl6BCoP4",
+   "contentUrl": "https://www.youtube.com/watch?v=oJVwl6BCoP4",
+   "inLanguage": "it"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Automatizza i tuoi social con Claude · Tappa 4: In bozza su Buffer",
+   "description": "Il primo reel non esce da solo: Claude lo passa a Buffer come bozza, tu lo controlli e scegli quando pubblicarlo.",
+   "thumbnailUrl": "https://didea.it/img/guide/reel/tappa-4.webp",
+   "uploadDate": "2026-12-01T18:45:00+01:00",
+   "duration": "PT1M08S",
+   "embedUrl": "https://www.youtube-nocookie.com/embed/cDuV-7Hwfzc",
+   "contentUrl": "https://www.youtube.com/watch?v=cDuV-7Hwfzc",
+   "inLanguage": "it"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Automatizza i tuoi social con Claude · Tappa 5: Ogni settimana, da solo",
+   "description": "Un'attività pianificata nella scheda Code dell'app Claude: la imposti una volta e ogni settimana Claude monta un reel nuovo e lo mette in coda su Buffer.",
+   "thumbnailUrl": "https://didea.it/img/guide/reel/tappa-5.webp",
+   "uploadDate": "2026-12-01T18:45:00+01:00",
+   "duration": "PT1M22S",
+   "embedUrl": "https://www.youtube-nocookie.com/embed/yiF3l21AnIY",
+   "contentUrl": "https://www.youtube.com/watch?v=yiF3l21AnIY",
+   "inLanguage": "it"
+  }
+ ]
+}
+</script>
+<meta name="theme-color" content="#A8512F">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Inter"; src: url("/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root { --bg: #FAF8F6; --surface: #FFFFFF; --line: #E5DED7; --text: #2B2420; --text-soft: #6B6058; --accent: #A8512F; --accent-text: #A8512F; --bubble-me: #F3E3DA; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1C1815; --surface: #262019; --line: #3A322B; --text: #F2ECE6; --text-soft: #B7ACA3; --accent-text: #D98A63; --bubble-me: #3A241A; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 1.0625rem; line-height: 1.65; }
+  a { color: var(--accent-text); text-underline-offset: 0.18em; }
+  a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(720px, 100%); margin: 0 auto; padding: 0 24px; }
+  header { background: var(--accent); color: #FFFFFF; padding: 24px 0 56px; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: inherit; text-decoration: none; }
+  .brand svg { width: 30px; height: 30px; fill: currentColor; }
+  h1 { margin: 40px 0 0; font-size: clamp(2.25rem, 6.5vw, 3.5rem); line-height: 1.06; font-weight: 750; letter-spacing: -0.035em; }
+  .updated { margin: 16px 0 0; font-size: 0.9375rem; }
+  main { padding: 48px 0 72px; }
+  .short { padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+  .short h2 { margin: 0 0 8px; font-size: 1rem; line-height: 1.5; color: var(--accent-text); letter-spacing: 0; }
+  .short p { margin: 0; font-size: 1.1875rem; line-height: 1.5; font-weight: 550; }
+  h2 { margin: 56px 0 12px; font-size: clamp(1.5rem, 3.6vw, 2rem); line-height: 1.15; font-weight: 720; letter-spacing: -0.025em; }
+  p { margin: 0 0 16px; }
+  ol { margin: 0 0 16px; padding-left: 24px; }
+  li { margin-bottom: 8px; }
+  .label { margin: 24px 0 8px; font-size: 0.9375rem; color: var(--text-soft); text-align: right; }
+  .bubble { margin: 0 0 0 auto; width: fit-content; max-width: 100%; padding: 14px 20px; border-radius: 20px 20px 4px 20px; background: var(--bubble-me); }
+  .cta-box { margin-top: 64px; padding: 32px; border-radius: 20px; background: var(--accent); color: #FFFFFF; }
+  .cta-box h2 { margin: 0 0 8px; }
+  .cta-box p { margin: 0 0 24px; }
+  .cta { display: inline-block; padding: 14px 24px; border-radius: 14px; background: #FFFFFF; color: #8B3F22; font-weight: 650; text-decoration: none; }
+  .source { margin-top: 40px; color: var(--text-soft); font-size: 0.9375rem; }
+  ul { margin: 0 0 16px; padding-left: 24px; }
+  .faq h3 { margin: 28px 0 6px; font-size: 1.1rem; }
+  footer { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--text-soft); font-size: 0.9375rem; }
+  footer p:last-child { margin-bottom: 0; }
+  @media (max-width: 460px) { .wrap { padding: 0 16px; } .cta-box { padding: 24px; } .cta { display: block; text-align: center; } }
+
+  .video { margin: 24px 0 8px; }
+  .video .frame { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #1C1815; border: 1px solid var(--line); }
+  .video button { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+  .video button img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .video .play { position: absolute; right: 14px; bottom: 14px; width: 60px; height: 60px; border-radius: 50%; background: var(--accent); box-shadow: 0 6px 20px rgba(0,0,0,.3); transition: transform .2s ease; }
+  .video .play::after { content: ""; position: absolute; left: 23px; top: 17px; border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent #FFFFFF; }
+  .video button:hover .play { transform: scale(1.06); }
+  .video button:focus-visible { outline: 3px solid var(--accent-text); outline-offset: -3px; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video figcaption { margin-top: 8px; font-size: 0.875rem; color: var(--text-soft); }
+  .schema { padding-left: 24px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Didea, pagina iniziale">
+      <svg viewBox="7.75 8 25 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.75 9h8a11 11 0 0 1 0 22h-8v-4.5l-4.5 4.5V9zm8 7.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/></svg>
+      Didea
+    </a>
+    <h1>Come far pubblicare a Claude un reel ogni settimana</h1>
+    <p class="updated">Aggiornata il 1 dicembre 2026</p>
+  </div>
+</header>
+<main>
+  <article class="wrap">
+    <div class="short">
+      <h2>In breve</h2>
+      <p>Claude monta il reel con Remotion, GitHub lo rende raggiungibile da un indirizzo pubblico e Buffer lo mette in coda sui tuoi social. Si prepara una volta sola, dal telefono, in cinque tappe; poi un'attività pianificata lo rifà ogni settimana. Serve un piano di Claude a pagamento.</p>
+    </div>
+
+    <h2>Come funziona</h2>
+    <ol class="schema">
+      <li><strong>Claude e Remotion</strong> montano il video a partire da una richiesta scritta.</li>
+      <li><strong>GitHub</strong> lo salva e, con GitHub Pages, gli dà un indirizzo pubblico.</li>
+      <li><strong>Buffer</strong> prende il video da quell'indirizzo e lo pubblica sui tuoi social all'ora scelta.</li>
+    </ol>
+    <p>Ogni tappa ha il suo video: guardali in ordine. Le schermate sono ridisegnate con dati inventati.</p>
+
+    <h2 id="tappa-1">Tappa 1: GitHub e Claude</h2>
+    <p>La base, una volta sola: un account GitHub, il repository dove Claude salva i video, l'app Claude sul repository, GitHub Pages per avere un indirizzo pubblico e la prima sessione nella scheda Code dell'app Claude.</p>
+    <figure class="video">
+      <div class="frame">
+        <button type="button" class="video-play" data-video="9GgZj0xhBZs" data-title="Tappa 1: GitHub e Claude" aria-label="Guarda il video della tappa 1: GitHub e Claude (2:41, si apre YouTube)">
+          <img src="/img/guide/reel/tappa-1.webp" width="960" height="540" alt="" loading="lazy">
+          <span class="play" aria-hidden="true"></span>
+        </button>
+      </div>
+      <figcaption>Tappa 1, 2:41. Il video si carica da YouTube solo quando premi ▶.</figcaption>
+    </figure>
+    <ol><li>Registrati su GitHub, con l'email o con un account Google.</li><li>Crea un repository pubblico con un nome tutto minuscolo, per esempio <em>reel-settimanali</em>.</li><li>Installa l'app Claude per GitHub solo su quel repository: senza, Claude non può salvarci niente.</li><li>Nel repository accendi GitHub Pages sul ramo main.</li><li>Nell'app Claude apri Code, premi Nuova sessione e collega GitHub.</li></ol>
+    <h2 id="tappa-2">Tappa 2: Buffer e il connettore</h2>
+    <p>Buffer è il servizio che programma i post sui social; il connettore permette a Claude di usarlo. Instagram si collega solo come profilo professionale, che è sempre pubblico.</p>
+    <figure class="video">
+      <div class="frame">
+        <button type="button" class="video-play" data-video="bwJ-GV5gHpE" data-title="Tappa 2: Buffer e il connettore" aria-label="Guarda il video della tappa 2: Buffer e il connettore (2:00, si apre YouTube)">
+          <img src="/img/guide/reel/tappa-2.webp" width="960" height="540" alt="" loading="lazy">
+          <span class="play" aria-hidden="true"></span>
+        </button>
+      </div>
+      <figcaption>Tappa 2, 2:00. Il video si carica da YouTube solo quando premi ▶.</figcaption>
+    </figure>
+    <ol><li>Crea un account gratuito su Buffer.</li><li>Collega il tuo social: per Instagram serve un profilo professionale (Creator va bene).</li><li>Nell'app Claude apri Impostazioni, poi Connettori, cerca Buffer e premi Connetti.</li><li>Prova: chiedi a Claude di elencare i canali di Buffer, senza creare post.</li></ol>
+    <h2 id="tappa-3">Tappa 3: Il primo reel</h2>
+    <p>Claude monta un reel verticale con Remotion, lo salva su GitHub e ti dà l'indirizzo per guardarlo. Se qualcosa non ti piace, lo chiedi a parole.</p>
+    <figure class="video">
+      <div class="frame">
+        <button type="button" class="video-play" data-video="oJVwl6BCoP4" data-title="Tappa 3: Il primo reel" aria-label="Guarda il video della tappa 3: Il primo reel (1:16, si apre YouTube)">
+          <img src="/img/guide/reel/tappa-3.webp" width="960" height="540" alt="" loading="lazy">
+          <span class="play" aria-hidden="true"></span>
+        </button>
+      </div>
+      <figcaption>Tappa 3, 1:16. Il video si carica da YouTube solo quando premi ▶.</figcaption>
+    </figure>
+    <ol><li>Nella sessione della tappa 1 incolla il prompt del reel e invia.</li><li>Dopo circa un minuto Claude risponde con l'indirizzo del video: aprilo dal telefono.</li><li>Se non si apre subito, aspetta qualche minuto: GitHub Pages ci mette un po'.</li><li>Per cambiarlo, chiedilo nella stessa sessione con un nome nuovo per il file: la prima versione resta.</li></ol>
+    <h2 id="tappa-4">Tappa 4: In bozza su Buffer</h2>
+    <p>Il primo reel non esce da solo: Claude lo passa a Buffer come bozza, tu lo controlli e scegli quando pubblicarlo.</p>
+    <figure class="video">
+      <div class="frame">
+        <button type="button" class="video-play" data-video="cDuV-7Hwfzc" data-title="Tappa 4: In bozza su Buffer" aria-label="Guarda il video della tappa 4: In bozza su Buffer (1:08, si apre YouTube)">
+          <img src="/img/guide/reel/tappa-4.webp" width="960" height="540" alt="" loading="lazy">
+          <span class="play" aria-hidden="true"></span>
+        </button>
+      </div>
+      <figcaption>Tappa 4, 1:08. Il video si carica da YouTube solo quando premi ▶.</figcaption>
+    </figure>
+    <ol><li>Nella stessa sessione chiedi a Claude di creare la bozza su Buffer; alla richiesta di permesso premi Consenti una volta.</li><li>Apri Buffer e la bozza in Latest Drafts: qui puoi cambiare la didascalia.</li><li>Dalla tendina accanto a Schedule scegli giorno e ora, poi Done.</li></ol>
+    <h2 id="tappa-5">Tappa 5: Ogni settimana, da solo</h2>
+    <p>Un'attività pianificata nella scheda Code dell'app Claude: la imposti una volta e ogni settimana Claude monta un reel nuovo e lo mette in coda su Buffer.</p>
+    <figure class="video">
+      <div class="frame">
+        <button type="button" class="video-play" data-video="yiF3l21AnIY" data-title="Tappa 5: Ogni settimana, da solo" aria-label="Guarda il video della tappa 5: Ogni settimana, da solo (1:22, si apre YouTube)">
+          <img src="/img/guide/reel/tappa-5.webp" width="960" height="540" alt="" loading="lazy">
+          <span class="play" aria-hidden="true"></span>
+        </button>
+      </div>
+      <figcaption>Tappa 5, 1:22. Il video si carica da YouTube solo quando premi ▶.</figcaption>
+    </figure>
+    <ol><li>Nell'app Claude apri Code e premi l'orologio in alto a destra, poi Nuova attività.</li><li>Incolla le istruzioni e premi Crea bozza di attività pianificata; rileggi quello che Claude ha scritto.</li><li>Scegli un modello più leggero del predefinito e un orario qualche minuto prima dell'ora piena, che può partire in ritardo.</li><li>Premi Esegui ora per provarla; per fermarla basta l'interruttore Attiva.</li></ol>
+
+    <section class="faq">
+      <h2>Domande frequenti</h2>
+      <h3>Serve saper programmare?</h3>
+      <p>No. Il codice lo scrive Claude; tu incolli i prompt, premi i pulsanti e controlli il risultato.</p>
+      <h3>Quanto costa?</h3>
+      <p>Serve un piano di Claude a pagamento, perché la scheda Code e le attività pianificate non ci sono nel piano gratuito. GitHub e il piano gratuito di Buffer bastano.</p>
+      <h3>Il reel esce senza che lo controlli?</h3>
+      <p>Il primo lo tieni in bozza e lo pubblichi tu. Con l'attività settimanale i reel vanno in coda su Buffer, dove puoi controllarli e cambiarli prima che escano.</p>
+      <h3>Funziona anche con TikTok?</h3>
+      <p>Buffer collega anche altri social, ma i passi di questa guida li abbiamo provati con Instagram.</p>
+      
+    </section>
+
+    <section class="cta-box">
+      <h2>I prompt sono nell'app</h2>
+      <p>Il percorso completo, con i prompt da copiare per ogni tappa, è nell'app Didea: un corso in italiano su Claude, l'assistente AI di Anthropic, con lezioni da pochi minuti.</p>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=it.didea.app&amp;referrer=utm_source%3Dsito%26utm_medium%3Dguida%26utm_campaign%3Dreel-automatici">Scarica gratis su Google Play</a>
+    </section>
+
+    <p class="source">Passi provati da noi il 30 novembre 2026. Guide ufficiali, lette il 1 dicembre 2026 (in inglese): <a href="https://code.claude.com/docs/en/claude-code-on-the-web">Claude Code on the web</a> e <a href="https://code.claude.com/docs/en/routines">Routines</a> di Anthropic, <a href="https://docs.github.com/en/pages/quickstart">GitHub Pages quickstart</a> e <a href="https://buffer.com/integrations/claude">Buffer e Claude</a>. Le schermate cambiano spesso: se qualcosa è diverso, scrivici.</p>
+  </article>
+</main>
+<footer>
+  <div class="wrap">
+    <p><a href="/">Torna a Didea</a> · <a href="/guide/">Tutte le guide</a> · <a href="/guide/limite-claude/">Perché il limite di Claude finisce così presto</a></p>
+    <p>Didea è un'app indipendente. Non è affiliata, sponsorizzata né approvata da Anthropic. "Claude" è un marchio di Anthropic. I video sono ospitati su YouTube: <a href="/privacy/">informativa sulla privacy</a>.</p>
+  </div>
+</footer>
+<script>
+  document.querySelectorAll('.video-play').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.video + '?autoplay=1&rel=0&playsinline=1';
+      f.title = b.dataset.title + ', video di Didea';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      b.replaceWith(f);
+    });
+  });
+</script>
+</body>
+</html>
