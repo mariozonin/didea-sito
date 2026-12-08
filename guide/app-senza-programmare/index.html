@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Si può creare un'app con l'AI senza saper programmare? | Didea</title>
+<meta name="description" content="Cos'è il vibe coding, cosa puoi costruire davvero senza programmare, un esempio completo passo per passo (il menu della settimana con la lista della spesa) e gli errori da evitare.">
+<meta property="og:title" content="Si può creare un'app con l'AI senza saper programmare?">
+<meta property="og:description" content="Cosa si può fare davvero, un esempio dall'inizio alla fine e gli errori da evitare.">
+<meta property="og:image" content="https://didea.it/img/og.png">
+<meta property="og:url" content="https://didea.it/guide/app-senza-programmare/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Didea">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://didea.it/guide/app-senza-programmare/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Si può creare un'app con l'AI senza saper programmare?",
+   "description": "Cos'è il vibe coding, cosa puoi costruire davvero, un esempio completo passo per passo e gli errori da evitare.",
+   "inLanguage": "it",
+   "datePublished": "2026-12-09",
+   "dateModified": "2026-12-09",
+   "mainEntityOfPage": "https://didea.it/guide/app-senza-programmare/",
+   "image": "https://didea.it/img/og.png",
+   "author": { "@id": "https://didea.it/#org", "@type": "Organization", "name": "Didea Studio", "url": "https://didea.it/" },
+   "publisher": { "@id": "https://didea.it/#org", "@type": "Organization", "name": "Didea Studio", "logo": { "@type": "ImageObject", "url": "https://didea.it/img/icon-512.png" } }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    { "@type": "Question", "name": "Serve un piano a pagamento per creare un'app con Claude?", "acceptedAnswer": { "@type": "Answer", "text": "Per creare e provare un artefatto no. Secondo la guida ufficiale, salvare i dati tra una volta e l'altra, condividere il link e le attività pianificate richiedono un piano a pagamento." } },
+    { "@type": "Question", "name": "Posso mettere la mia app su Google Play o sull'App Store?", "acceptedAnswer": { "@type": "Answer", "text": "No: un artefatto vive dentro Claude. Per un'app da store servono un progetto di sviluppo vero, un account sviluppatore e i controlli degli store." } },
+    { "@type": "Question", "name": "Un'app fatta con Claude funziona senza internet?", "acceptedAnswer": { "@type": "Answer", "text": "No. Anche installata come app sul computer, per aprirla devi essere online e collegato a Claude." } },
+    { "@type": "Question", "name": "Devo capire il codice?", "acceptedAnswer": { "@type": "Answer", "text": "No, ma devi provare l'app e descrivere con precisione cosa non va." } }
+   ]
+  }
+ ]
+}
+</script>
+<meta name="theme-color" content="#A8512F">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Inter"; src: url("/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root { --bg: #FAF8F6; --surface: #FFFFFF; --line: #E5DED7; --text: #2B2420; --text-soft: #6B6058; --accent: #A8512F; --accent-text: #A8512F; --bubble-me: #F3E3DA; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1C1815; --surface: #262019; --line: #3A322B; --text: #F2ECE6; --text-soft: #B7ACA3; --accent-text: #D98A63; --bubble-me: #3A241A; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 1.0625rem; line-height: 1.65; }
+  a { color: var(--accent-text); text-underline-offset: 0.18em; }
+  a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(720px, 100%); margin: 0 auto; padding: 0 24px; }
+  header { background: var(--accent); color: #FFFFFF; padding: 24px 0 56px; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: inherit; text-decoration: none; }
+  .brand svg { width: 30px; height: 30px; fill: currentColor; }
+  h1 { margin: 40px 0 0; font-size: clamp(2.25rem, 6.5vw, 3.5rem); line-height: 1.06; font-weight: 750; letter-spacing: -0.035em; }
+  .updated { margin: 16px 0 0; font-size: 0.9375rem; }
+  main { padding: 48px 0 72px; }
+  .short { padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+  .short h2 { margin: 0 0 8px; font-size: 1rem; line-height: 1.5; color: var(--accent-text); letter-spacing: 0; }
+  .short p { margin: 0; font-size: 1.1875rem; line-height: 1.5; font-weight: 550; }
+  h2 { margin: 56px 0 12px; font-size: clamp(1.5rem, 3.6vw, 2rem); line-height: 1.15; font-weight: 720; letter-spacing: -0.025em; }
+  p { margin: 0 0 16px; }
+  ol { margin: 0 0 16px; padding-left: 24px; }
+  li { margin-bottom: 8px; }
+  .label { margin: 24px 0 8px; font-size: 0.9375rem; color: var(--text-soft); text-align: right; }
+  .bubble { margin: 0 0 0 auto; width: fit-content; max-width: 100%; padding: 14px 20px; border-radius: 20px 20px 4px 20px; background: var(--bubble-me); }
+  .cta-box { margin-top: 64px; padding: 32px; border-radius: 20px; background: var(--accent); color: #FFFFFF; }
+  .cta-box h2 { margin: 0 0 8px; }
+  .cta-box p { margin: 0 0 24px; }
+  .cta { display: inline-block; padding: 14px 24px; border-radius: 14px; background: #FFFFFF; color: #8B3F22; font-weight: 650; text-decoration: none; }
+  .source { margin-top: 40px; color: var(--text-soft); font-size: 0.9375rem; }
+  ul { margin: 0 0 16px; padding-left: 24px; }
+  article > h3 { margin: 32px 0 8px; font-size: 1.2rem; line-height: 1.3; }
+  .faq h3 { margin: 28px 0 6px; font-size: 1.1rem; }
+  footer { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--text-soft); font-size: 0.9375rem; }
+  footer p:last-child { margin-bottom: 0; }
+  @media (max-width: 460px) { .wrap { padding: 0 16px; } .cta-box { padding: 24px; } .cta { display: block; text-align: center; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Didea, pagina iniziale">
+      <svg viewBox="7.75 8 25 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.75 9h8a11 11 0 0 1 0 22h-8v-4.5l-4.5 4.5V9zm8 7.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/></svg>
+      Didea
+    </a>
+    <h1>Si può creare un'app con l'AI senza saper programmare?</h1>
+    <p class="updated">Aggiornata il 9 dicembre 2026</p>
+  </div>
+</header>
+<main>
+  <article class="wrap">
+    <div class="short">
+      <h2>In breve</h2>
+      <p>Sì, se è una piccola app per te: un menu con la lista della spesa, un tracker, un quiz per studiare, un calcolo che rifai spesso. La descrivi a parole, la provi e la correggi parlando. Non è la strada per un'app da mettere sugli store o che gestisce pagamenti e dati di altre persone.</p>
+    </div>
+
+    <h2>Cos'è il «vibe coding»</h2>
+    <p>È il nome che si è diffuso dal 2025 per questo modo di lavorare: invece di scrivere il codice riga per riga, descrivi in italiano normale cosa vuoi, l'AI scrive il codice, tu provi il risultato e chiedi le modifiche. Il ciclo è sempre lo stesso: <strong>descrivi, prova, correggi</strong>.</p>
+    <p>Non serve sapere cosa c'è dentro il codice. Serve saper dire bene cosa deve fare l'app, e accorgersi quando fa qualcosa di diverso.</p>
+
+    <h2>Cosa puoi farci davvero</h2>
+    <p>Funziona bene per strumenti piccoli, che usi tu (o poche persone), con poche schermate:</p>
+    <ul>
+      <li>il menu della settimana con la lista della spesa da spuntare;</li>
+      <li>un tracker delle abitudini o delle spese di casa;</li>
+      <li>un quiz con le domande di un esame da preparare;</li>
+      <li>un calcolatore per le spese divise con gli amici;</li>
+      <li>un timer o un promemoria fatto come piace a te.</li>
+    </ul>
+    <p>Non è adatto, invece, a un'app da pubblicare su Google Play o sull'App Store, a un'app che incassa pagamenti, o a un'app che deve tenere al sicuro dati personali di altre persone. Lì servono strumenti da sviluppatori, controlli e responsabilità che una chat non sostituisce.</p>
+
+    <h2>Dove si costruisce, con Claude</h2>
+    <p>In Claude queste piccole app si chiamano <strong>artefatti</strong>: Claude le crea in una chat e le apre accanto alla conversazione, dove le provi subito. Tutto quello che crei finisce nella sezione Artefatti, da cui lo ritrovi da qualsiasi conversazione.</p>
+    <ul>
+      <li><strong>Ricordare i dati.</strong> Un artefatto può salvare informazioni tra una volta e l'altra (le spunte, le voci di un diario). Secondo la guida ufficiale il salvataggio c'è dai piani a pagamento, con un limite di 20 MB di solo testo per artefatto.</li>
+      <li><strong>Dati tuoi o condivisi.</strong> Chi costruisce l'app decide se i dati restano privati di ognuno o se tutti vedono gli stessi. Prima di scriverci qualcosa di personale, controlla quale dei due usa.</li>
+      <li><strong>Un'app con la sua icona.</strong> Sul computer, nell'app desktop di Claude per Mac e Windows, puoi installare un artefatto come app, con una finestra e un'icona sue (funzione in beta dal 24 novembre 2026). Per aprirla devi essere online e collegato a Claude.</li>
+      <li><strong>Condividerla.</strong> Con i piani Pro e Max puoi mandare il link a chi vuoi; con il piano gratuito il link non c'è.</li>
+    </ul>
+
+    <h2>Un esempio dall'inizio alla fine: il menu della settimana</h2>
+    <p>È il progetto del percorso «Il tuo menu della settimana» di Didea, provato dal telefono. Ogni passo è una richiesta, sempre nella <strong>stessa chat</strong>: così Claude cambia la stessa app invece di farne una nuova.</p>
+
+    <h3>1. Chiedi il risultato, non il codice</h3>
+    <p>Descrivi cosa ti serve come lo spiegheresti a una persona: per chi è, cosa deve contenere, cosa evitare.</p>
+    <p class="label">Esempio di richiesta</p>
+    <p class="bubble">Fammi il menu di questa settimana per 2 persone, pranzo e cena dal lunedì alla domenica. Piatti semplici, pronti in 30 minuti. Non mangiamo pesce. Mostralo come una pagina facile da leggere sul telefono.</p>
+
+    <h3>2. Cambialo parlando</h3>
+    <p>Se qualcosa non va, dillo come lo vedi. Una modifica alla volta: è più facile capire cosa è cambiato.</p>
+    <p class="label">Esempio di richiesta</p>
+    <p class="bubble">Giovedì sera siamo fuori: togli la cena. E sostituisci il risotto di mercoledì con qualcosa di più veloce.</p>
+
+    <h3>3. Aggiungi la parte che si usa</h3>
+    <p>Qui il menu diventa uno strumento: la lista della spesa nasce dai piatti, divisa per reparto, con le caselle da spuntare.</p>
+    <p class="label">Esempio di richiesta</p>
+    <p class="bubble">Aggiungi la lista della spesa con tutti gli ingredienti dei piatti, divisa per reparto, con le quantità e una casella da spuntare per ogni voce. Le spunte devono restare anche se chiudo e riapro.</p>
+
+    <h3>4. Fallo diventare un'app</h3>
+    <p>Chiedi le schede (per esempio «Pasti» e «Spesa») e poi aprila dalla sezione Artefatti. Sul telefono Android, nelle nostre prove di novembre 2026, l'artefatto si apriva in Chrome e da lì, con il menu dei tre puntini e «Installa», compariva tra le app con la sua icona. Sul computer usa «Installa come app» dell'app desktop.</p>
+
+    <h3>5. Rendilo automatico</h3>
+    <p>Con un piano a pagamento puoi chiedere a Claude un'attività pianificata che, per esempio, ogni sabato prepara il menu nuovo dentro la stessa app. Nel percorso di Didea è l'ultima tappa, facoltativa.</p>
+
+    <h2>Come scrivere la richiesta per un'app</h2>
+    <ol>
+      <li><strong>A cosa serve e per chi.</strong> «Per me e mia moglie, da usare al supermercato».</li>
+      <li><strong>Le schermate.</strong> Quante sono e cosa c'è in ognuna.</li>
+      <li><strong>Cosa deve ricordare.</strong> Spunte, voci, punteggi: se non lo dici, alla riapertura possono sparire.</li>
+      <li><strong>Dove la userai.</strong> Telefono o computer cambia la disposizione.</li>
+      <li><strong>Un pezzo per volta.</strong> Prima la base, poi le aggiunte. Dopo ogni passo, provala tu.</li>
+    </ol>
+
+    <h2>Gli errori più comuni</h2>
+    <ul>
+      <li><strong>Chiedere tutto in un messaggio.</strong> Escono app confuse, difficili da correggere.</li>
+      <li><strong>Correggere in una chat nuova.</strong> Claude non ha l'app sotto mano e ne fa un'altra.</li>
+      <li><strong>Descrivere il problema in astratto.</strong> «Non funziona» aiuta poco; «quando premo una spunta e riapro, è tolta» aiuta molto.</li>
+      <li><strong>Fidarsi senza provare.</strong> Le app dell'AI possono sbagliare un conto o un dettaglio: controlla tu il risultato prima di usarlo davvero.</li>
+      <li><strong>Mettere dati delicati in un'app condivisa.</strong> Con i dati condivisi li vedono tutti quelli che la aprono.</li>
+    </ul>
+
+    <section class="faq">
+      <h2>Domande frequenti</h2>
+      <h3>Serve un piano a pagamento?</h3>
+      <p>Per creare e provare un artefatto no. Secondo la guida ufficiale, salvare i dati tra una volta e l'altra, condividere il link e le attività pianificate richiedono un piano a pagamento.</p>
+      <h3>Posso mettere la mia app su Google Play o sull'App Store?</h3>
+      <p>No: un artefatto vive dentro Claude. Per un'app da store servono un progetto di sviluppo vero, un account sviluppatore e i controlli degli store.</p>
+      <h3>Funziona senza internet?</h3>
+      <p>No. Anche installata come app sul computer, per aprirla devi essere online e collegato a Claude.</p>
+      <h3>Devo capire il codice?</h3>
+      <p>No, ma devi provare l'app e descrivere con precisione cosa non va. È la parte che fa la differenza tra un'app che usi e una che abbandoni.</p>
+    </section>
+
+    <section class="cta-box">
+      <h2>Ora prova a farlo tu</h2>
+      <p>Nell'app Didea, il percorso «Il tuo menu della settimana» ti guida in cinque tappe dal telefono, con le richieste da copiare e le immagini di ogni passo. Didea è un corso in italiano su Claude, l'assistente AI di Anthropic.</p>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=it.didea.app">Scarica gratis su Google Play</a>
+    </section>
+
+    <p class="source">Fonti, lette l'8 dicembre 2026: <a href="https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them">What are artifacts and how do I use them?</a>, <a href="https://support.claude.com/en/articles/9547008-share-artifacts">Share artifacts</a> e <a href="https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app">Install an artifact as an app</a>, guide ufficiali di Anthropic; definizione di vibe coding da <a href="https://learn.microsoft.com/en-us/training/modules/introduction-vibe-coding/2-what-vibe-coding">Microsoft Learn</a>. L'installazione da Chrome sul telefono e l'esempio del menu vengono dalle prove di Didea. Funzioni e piani cambiano spesso: controlla sempre le pagine ufficiali. Leggi anche <a href="/guide/scrivere-un-prompt/">Come scrivere un prompt che l'AI capisce</a> e <a href="/guide/limite-claude/">Perché il limite di Claude finisce così presto</a>.</p>
+  </article>
+</main>
+<footer>
+  <div class="wrap">
+    <p><a href="/">Torna a Didea</a> · <a href="/guide/">Tutte le guide</a> · <a href="/guide/scrivere-un-prompt/">Come scrivere un prompt che l'AI capisce</a></p>
+    <p>Didea è un'app indipendente. Non è affiliata, sponsorizzata né approvata da Anthropic. "Claude" è un marchio di Anthropic.</p>
+  </div>
+</footer>
+</body>
+</html>
