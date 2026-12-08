@@ -34,7 +34,7 @@
    "@type": "FAQPage",
    "mainEntity": [
     { "@type": "Question", "name": "Serve un piano a pagamento per creare un'app con Claude?", "acceptedAnswer": { "@type": "Answer", "text": "Per creare e provare un artefatto no. Secondo la guida ufficiale, salvare i dati tra una volta e l'altra, condividere il link e le attività pianificate richiedono un piano a pagamento." } },
-    { "@type": "Question", "name": "Posso mettere la mia app su Google Play o sull'App Store?", "acceptedAnswer": { "@type": "Answer", "text": "No: un artefatto vive dentro Claude. Per un'app da store servono un progetto di sviluppo vero, un account sviluppatore e i controlli degli store." } },
+    { "@type": "Question", "name": "Posso mettere la mia app su Google Play o sull'App Store?", "acceptedAnswer": { "@type": "Answer", "text": "Un artefatto fatto in chat no: vive dentro Claude. Un'app da store invece si può scrivere descrivendola a Claude Code, ma servono un account sviluppatore, prove su telefoni veri, le dichiarazioni sui dati e le verifiche degli store." } },
     { "@type": "Question", "name": "Un'app fatta con Claude funziona senza internet?", "acceptedAnswer": { "@type": "Answer", "text": "No. Anche installata come app sul computer, per aprirla devi essere online e collegato a Claude." } },
     { "@type": "Question", "name": "Devo capire il codice?", "acceptedAnswer": { "@type": "Answer", "text": "No, ma devi provare l'app e descrivere con precisione cosa non va." } }
    ]
@@ -101,15 +101,15 @@
   <article class="wrap">
     <div class="short">
       <h2>In breve</h2>
-      <p>Sì, se è una piccola app per te: un menu con la lista della spesa, un tracker, un quiz per studiare, un calcolo che rifai spesso. La descrivi a parole, la provi e la correggi parlando. Non è la strada per un'app da mettere sugli store o che gestisce pagamenti e dati di altre persone.</p>
+      <p>Sì. Una piccola app per te (un menu con la lista della spesa, un tracker, un quiz per studiare) la fai in una chat: la descrivi a parole, la provi e la correggi parlando. Anche un'app vera, da Google Play o dall'App Store, si può scrivere così, ma con uno strumento diverso e molto più lavoro attorno al codice.</p>
     </div>
 
     <h2>Cos'è il «vibe coding»</h2>
     <p>È il nome che si è diffuso dal 2025 per questo modo di lavorare: invece di scrivere il codice riga per riga, descrivi in italiano normale cosa vuoi, l'AI scrive il codice, tu provi il risultato e chiedi le modifiche. Il ciclo è sempre lo stesso: <strong>descrivi, prova, correggi</strong>.</p>
     <p>Non serve sapere cosa c'è dentro il codice. Serve saper dire bene cosa deve fare l'app, e accorgersi quando fa qualcosa di diverso.</p>
 
-    <h2>Cosa puoi farci davvero</h2>
-    <p>Funziona bene per strumenti piccoli, che usi tu (o poche persone), con poche schermate:</p>
+    <h2>Due strade: l'app nella chat e l'app da store</h2>
+    <p><strong>Nella chat</strong> costruisci strumenti piccoli, che usi tu o poche persone, con poche schermate. È la strada più facile, ed è quella dell'esempio qui sotto:</p>
     <ul>
       <li>il menu della settimana con la lista della spesa da spuntare;</li>
       <li>un tracker delle abitudini o delle spese di casa;</li>
@@ -117,7 +117,14 @@
       <li>un calcolatore per le spese divise con gli amici;</li>
       <li>un timer o un promemoria fatto come piace a te.</li>
     </ul>
-    <p>Non è adatto, invece, a un'app da pubblicare su Google Play o sull'App Store, a un'app che incassa pagamenti, o a un'app che deve tenere al sicuro dati personali di altre persone. Lì servono strumenti da sviluppatori, controlli e responsabilità che una chat non sostituisce.</p>
+    <p><strong>Un'app da store</strong>, da scaricare su Google Play o sull'App Store, si può scrivere nello stesso modo, descrivendo e correggendo, ma con uno strumento per programmare come Claude Code, che lavora sui file del progetto sul computer. Didea stessa è nata così. Cambia tutto quello che sta attorno al codice:</p>
+    <ul>
+      <li>serve un account sviluppatore (su Google Play si paga una volta, su Apple ogni anno) e l'app passa le loro verifiche;</li>
+      <li>servono prove vere, su telefoni veri, prima di ogni versione;</li>
+      <li>servono una privacy policy e le dichiarazioni sui dati richieste dagli store;</li>
+      <li>se l'app incassa pagamenti o gestisce dati di altre persone, la responsabilità è tua: non puoi fidarti del codice senza capire, almeno a grandi linee, cosa fa.</li>
+    </ul>
+    <p>Si può fare senza essere programmatori, ma è un progetto di settimane, non di un pomeriggio. Se è la prima volta, parti dalla chat: impari a descrivere, provare e correggere su qualcosa di piccolo.</p>
 
     <h2>Dove si costruisce, con Claude</h2>
     <p>In Claude queste piccole app si chiamano <strong>artefatti</strong>: Claude le crea in una chat e le apre accanto alla conversazione, dove le provi subito. Tutto quello che crei finisce nella sezione Artefatti, da cui lo ritrovi da qualsiasi conversazione.</p>
@@ -175,7 +182,7 @@
       <h3>Serve un piano a pagamento?</h3>
       <p>Per creare e provare un artefatto no. Secondo la guida ufficiale, salvare i dati tra una volta e l'altra, condividere il link e le attività pianificate richiedono un piano a pagamento.</p>
       <h3>Posso mettere la mia app su Google Play o sull'App Store?</h3>
-      <p>No: un artefatto vive dentro Claude. Per un'app da store servono un progetto di sviluppo vero, un account sviluppatore e i controlli degli store.</p>
+      <p>Un artefatto fatto in chat no: vive dentro Claude. Un'app da store invece si può scrivere descrivendola a Claude Code, ma servono un account sviluppatore, prove su telefoni veri, le dichiarazioni sui dati e le verifiche degli store.</p>
       <h3>Funziona senza internet?</h3>
       <p>No. Anche installata come app sul computer, per aprirla devi essere online e collegato a Claude.</p>
       <h3>Devo capire il codice?</h3>
