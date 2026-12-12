@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video fatti con il codice: come funzionano l'AI e Remotion | Didea</title>
+<meta name="description" content="Cos'è Remotion, perché un video scritto come codice si cambia parlando con l'AI, come si monta, si corregge e si rifà un reel, quanto costa e dove si ferma.">
+<meta property="og:title" content="Video fatti con il codice: come funzionano l'AI e Remotion">
+<meta property="og:description" content="Remotion spiegato senza gergo: montare, correggere e rifare un video chiedendolo all'AI.">
+<meta property="og:image" content="https://didea.it/img/og.png">
+<meta property="og:url" content="https://didea.it/guide/video-codice-remotion/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Didea">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://didea.it/guide/video-codice-remotion/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Video fatti con il codice: come funzionano l'AI e Remotion",
+   "description": "Cos'è Remotion, perché un video scritto come codice si cambia parlando con l'AI, come si monta, si corregge e si rifà un reel, quanto costa e dove si ferma.",
+   "inLanguage": "it",
+   "datePublished": "2026-12-13",
+   "dateModified": "2026-12-13",
+   "mainEntityOfPage": "https://didea.it/guide/video-codice-remotion/",
+   "image": "https://didea.it/img/og.png",
+   "author": {
+    "@id": "https://didea.it/#org",
+    "@type": "Organization",
+    "name": "Didea Studio",
+    "url": "https://didea.it/"
+   },
+   "publisher": {
+    "@id": "https://didea.it/#org",
+    "@type": "Organization",
+    "name": "Didea Studio",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://didea.it/img/icon-512.png"
+    }
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Remotion è gratis?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Per una persona, anche per uso commerciale, e per le aziende fino a 3 persone sì: è la Free License. Oltre serve la Company License, a pagamento. Lo dice la pagina ufficiale della licenza di Remotion."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Devo saper programmare per usare Remotion con l'AI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No, ma devi saper descrivere cosa vuoi vedere e controllare il risultato fotogramma per fotogramma. Il codice lo scrive e lo corregge l'AI."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Posso usare Remotion dal telefono?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Remotion gira su un computer o in un ambiente cloud. Con un agente che lavora nel cloud, come la scheda Code dell'app Claude, puoi chiedere e guardare i video anche dal telefono."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Quanto ci mette a fare un video?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Dipende dalla lunghezza e da quanto è complesso. Nelle prove di Didea un reel di circa 25 secondi con illustrazioni e voce si rende in 3-5 minuti in un ambiente cloud."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<meta name="theme-color" content="#A8512F">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Inter"; src: url("/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root { --bg: #FAF8F6; --surface: #FFFFFF; --line: #E5DED7; --text: #2B2420; --text-soft: #6B6058; --accent: #A8512F; --accent-text: #A8512F; --bubble-me: #F3E3DA; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1C1815; --surface: #262019; --line: #3A322B; --text: #F2ECE6; --text-soft: #B7ACA3; --accent-text: #D98A63; --bubble-me: #3A241A; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 1.0625rem; line-height: 1.65; }
+  a { color: var(--accent-text); text-underline-offset: 0.18em; }
+  a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(720px, 100%); margin: 0 auto; padding: 0 24px; }
+  header { background: var(--accent); color: #FFFFFF; padding: 24px 0 56px; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: inherit; text-decoration: none; }
+  .brand svg { width: 30px; height: 30px; fill: currentColor; }
+  h1 { margin: 40px 0 0; font-size: clamp(2.25rem, 6.5vw, 3.5rem); line-height: 1.06; font-weight: 750; letter-spacing: -0.035em; }
+  .updated { margin: 16px 0 0; font-size: 0.9375rem; }
+  main { padding: 48px 0 72px; }
+  .short { padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+  .short h2 { margin: 0 0 8px; font-size: 1rem; line-height: 1.5; color: var(--accent-text); letter-spacing: 0; }
+  .short p { margin: 0; font-size: 1.1875rem; line-height: 1.5; font-weight: 550; }
+  h2 { margin: 56px 0 12px; font-size: clamp(1.5rem, 3.6vw, 2rem); line-height: 1.15; font-weight: 720; letter-spacing: -0.025em; }
+  p { margin: 0 0 16px; }
+  ol { margin: 0 0 16px; padding-left: 24px; }
+  li { margin-bottom: 8px; }
+  .label { margin: 24px 0 8px; font-size: 0.9375rem; color: var(--text-soft); text-align: right; }
+  .bubble { margin: 0 0 0 auto; width: fit-content; max-width: 100%; padding: 14px 20px; border-radius: 20px 20px 4px 20px; background: var(--bubble-me); }
+  .cta-box { margin-top: 64px; padding: 32px; border-radius: 20px; background: var(--accent); color: #FFFFFF; }
+  .cta-box h2 { margin: 0 0 8px; }
+  .cta-box p { margin: 0 0 24px; }
+  .cta { display: inline-block; padding: 14px 24px; border-radius: 14px; background: #FFFFFF; color: #8B3F22; font-weight: 650; text-decoration: none; }
+  .source { margin-top: 40px; color: var(--text-soft); font-size: 0.9375rem; }
+  ul { margin: 0 0 16px; padding-left: 24px; }
+  article > h3 { margin: 32px 0 8px; font-size: 1.2rem; line-height: 1.3; }
+  .faq h3 { margin: 28px 0 6px; font-size: 1.1rem; }
+  footer { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--text-soft); font-size: 0.9375rem; }
+  footer p:last-child { margin-bottom: 0; }
+  @media (max-width: 460px) { .wrap { padding: 0 16px; } .cta-box { padding: 24px; } .cta { display: block; text-align: center; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Didea, pagina iniziale">
+      <svg viewBox="7.75 8 25 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.75 9h8a11 11 0 0 1 0 22h-8v-4.5l-4.5 4.5V9zm8 7.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/></svg>
+      Didea
+    </a>
+    <h1>Video fatti con il codice: come funzionano l'AI e Remotion</h1>
+    <p class="updated">Aggiornata il 13 dicembre 2026</p>
+  </div>
+</header>
+<main>
+  <article class="wrap">
+    <div class="short">
+      <h2>In breve</h2>
+      <p>Con Remotion un video non si monta trascinando clip su una linea del tempo: si scrive come codice. Testi, tempi, colori e immagini sono righe di un file, e l'AI le sa leggere e cambiare. Così un video si corregge con una frase («sposta il titolo mezzo secondo prima») e si rifà in pochi minuti, tutte le volte che serve. Per una persona è gratis; serve un computer o un ambiente cloud, e il tuo occhio per controllare.</p>
+    </div>
+    <h2>Cos'è Remotion</h2>
+    <p>Remotion è uno strumento per <strong>fare video con il codice</strong>, usando React, lo stesso linguaggio con cui si costruiscono molte pagine web. Ogni fotogramma è disegnato come una piccola pagina: un testo che entra, un'immagine che si ingrandisce, una musica che parte al secondo giusto. Alla fine Remotion «fotografa» tutti i fotogrammi e li mette in fila in un file video, per esempio un MP4 verticale per i reel.</p>
+    <p>Ha due pezzi da conoscere:</p>
+    <ul>
+      <li><strong>Remotion Studio</strong>, un'anteprima che si apre nel browser: scorri il video e vedi ogni fotogramma senza esportarlo;</li>
+      <li><strong>il render</strong>, il comando che produce il file finale (si lancia con <code>npx remotion render</code>).</li>
+    </ul>
+    <p>Se vuoi sapere come si arriva da un video a un post programmato sui social, c'è la guida <a href="/guide/reel-automatici-claude/">Come far pubblicare a Claude un reel ogni settimana</a>. Qui guardiamo dentro il pezzo che fa il video.</p>
+    <h2>Perché un video scritto come codice si cambia parlando</h2>
+    <p>In un programma di montaggio una correzione è una serie di clic: trovi la clip, la allunghi, sposti il testo, esporti di nuovo. Con Remotion la stessa correzione è <strong>una riga che cambia</strong>: il secondo in cui entra un titolo è un numero, il colore di una parola è un codice, il testo è una frase tra virgolette. L'AI legge quelle righe come tu leggi una ricetta, e le cambia quando glielo chiedi.</p>
+    <p>Ne vengono tre vantaggi pratici:</p>
+    <ul>
+      <li><strong>Le correzioni sono precise.</strong> «Il titolo resta troppo poco» diventa un numero più grande, non un'altra mezz'ora di montaggio.</li>
+      <li><strong>Rifare costa poco.</strong> Cambiato il codice, si rilancia il render e il video nuovo esce identico in tutto il resto.</li>
+      <li><strong>Più versioni dallo stesso video.</strong> Con la musica per YouTube e senza per Instagram, verticale e orizzontale, in italiano e in inglese: è lo stesso codice con un'impostazione diversa.</li>
+    </ul>
+    <h2>Cosa serve</h2>
+    <ul>
+      <li><strong>Un computer o un ambiente cloud</strong> con Node.js installato: Remotion gira lì, non nel telefono.</li>
+      <li><strong>Un agente di programmazione</strong>, cioè un'AI che lavora sui file del progetto: la documentazione di Remotion cita Claude Code, Codex, Kimi Code e OpenCode.</li>
+      <li><strong>Le «skill» di Remotion</strong>: istruzioni ufficiali che insegnano all'agente come si usa Remotion bene. In un progetto si aggiungono con <code>npx remotion skills add</code>; per partire da zero c'è <code>npx create-video@latest</code>.</li>
+      <li><strong>I materiali</strong>: le immagini, la voce, la musica. Remotion li monta, non li inventa: vengono da te o da altri strumenti (un generatore di immagini, una voce sintetica, una libreria di brani con licenza).</li>
+    </ul>
+    <h2>Come si monta un video, passo per passo</h2>
+    <p>L'esempio è un reel di Didea di circa 25 secondi: un personaggio illustrato, la sua voce, i testi grandi sopra e una chat che si scrive dentro il telefono del disegno. Ogni passo è una richiesta nella <strong>stessa sessione</strong>, così l'AI lavora sempre sullo stesso progetto.</p>
+    <h3>1. Parti dal copione, con i tempi</h3>
+    <p>Prima di chiedere il video, scrivi cosa succede scena per scena: cosa si vede, cosa si legge, cosa dice la voce. Più il copione è preciso, meno correzioni servono dopo.</p>
+    <p class="label">Esempio di richiesta</p>
+    <p class="bubble">Fai un video verticale 1080×1920 di circa 25 secondi. Scena 1, da 0 a 4 secondi: l'illustrazione intera e il titolo «Rispieghi tutto all'AI ogni volta?» in alto, bianco con «all'AI» in arancione. Scena 2: la camera si avvicina al telefono e dentro si scrive un messaggio. Le altre scene te le scrivo sotto.</p>
+
+    <h3>2. Dai i materiali e dì dove sono</h3>
+    <p>Metti immagini, voce e musica nella cartella del progetto e dì all'AI a cosa serve ciascun file. Se la voce c'è già, chiedi di allineare le scene alle frasi: i tempi si prendono dall'audio, non a occhio.</p>
+    <p class="label">Esempio di richiesta</p>
+    <p class="bubble">Nella cartella materiali ci sono tram.png, scrivania.png e voce.wav. Usa tram.png nelle prime due scene e scrivania.png nelle altre. Fai iniziare ogni scena quando la voce inizia la sua frase.</p>
+
+    <h3>3. Guarda i fotogrammi, non solo il file</h3>
+    <p>Un video di 25 secondi si guarda in fretta e gli errori scappano. Chiedi un'immagine con un fotogramma per ogni secondo, tutti affiancati: vedi subito una scritta tagliata, un testo che copre un viso, una scena che dura troppo poco.</p>
+    <p class="label">Esempio di richiesta</p>
+    <p class="bubble">Prima di fare il video intero, fammi una griglia con un fotogramma ogni secondo.</p>
+
+    <h3>4. Correggi una cosa alla volta, citando il secondo</h3>
+    <p>«Non mi piace» non aiuta. «Al secondo 7 il titolo copre gli occhi» sì. Una correzione per messaggio: capisci cosa è cambiato e se ha funzionato.</p>
+    <p class="label">Esempio di richiesta</p>
+    <p class="bubble">Al secondo 7 il titolo copre gli occhi di Aurora: abbassa l'illustrazione di 200 pixel solo in quella scena.</p>
+
+    <h3>5. Fai il render e le versioni</h3>
+    <p>Quando i fotogrammi vanno bene, chiedi il file finale e le versioni che ti servono. Controlla la durata, il peso del file (molti servizi hanno un limite) e la fine: per un post è meglio che l'ultima schermata resti ferma un paio di secondi.</p>
+    <p class="label">Esempio di richiesta</p>
+    <p class="bubble">Fai due versioni: una con la voce e la musica bassa per YouTube, una solo con la voce per Instagram e TikTok. Tienile sotto i 25 MB.</p>
+
+    <h2>Come si rifà un video</h2>
+    <p>Il vantaggio vero arriva la seconda volta. Un video fatto con il codice è <strong>un modello</strong>: per farne uno nuovo cambi le immagini, i testi e la voce, e la struttura resta. È così che Didea fa i suoi reel: nelle nostre prove di dicembre 2026 ogni reel nuovo riusa lo stesso modello con illustrazioni e voce nuove, e il render di circa 25 secondi richiede 3-5 minuti in un ambiente cloud.</p>
+    <p>Due regole per non perdere il lavoro:</p>
+    <ul>
+      <li><strong>Correggi il codice, non il file esportato.</strong> Se tagli l'MP4 con un altro programma, alla prossima modifica il taglio sparisce.</li>
+      <li><strong>Salva le versioni.</strong> Un sistema come GitHub tiene la storia: se una correzione peggiora le cose, si torna indietro.</li>
+    </ul>
+    <h2>Costi e licenza</h2>
+    <p>Remotion non è «open source» nel senso stretto: ha una licenza sua. In breve, secondo le pagine ufficiali lette il 12 dicembre 2026:</p>
+    <ul>
+      <li><strong>Gratis (Free License)</strong> per una persona, anche per uso commerciale, per le organizzazioni fino a 3 persone, per gli enti non profit e per chi lo sta provando.</li>
+      <li><strong>A pagamento (Company License)</strong> per le aziende più grandi: 25 dollari al mese per ogni persona che fa video, oppure 0,01 dollari a video esportato con un minimo di 100 dollari al mese per chi genera video in automatico; l'offerta Enterprise parte da 500 dollari al mese. Gli agenti AI non contano come persone.</li>
+      <li>Remotion ha annunciato che con la versione 5.0 la licenza cambierà un po': prima di un uso commerciale importante, rileggila.</li>
+    </ul>
+    <p>A parte ci sono i costi degli altri pezzi: l'AI che scrive il codice (di solito un piano a pagamento), l'eventuale ambiente cloud, e i materiali (voce sintetica, musica, immagini), ognuno con le sue regole d'uso.</p>
+    <h2>Dove si ferma</h2>
+    <ul>
+      <li><strong>L'AI non guarda il video come te.</strong> Legge il codice e, se glielo chiedi, i fotogrammi. Il giudizio finale (ritmo, leggibilità, se fa ridere) resta tuo.</li>
+      <li><strong>Non è un programma per tagliare riprese lunghe.</strong> Remotion è forte con grafica, testi, animazioni e montaggi a modello; per sfoltire un'ora di girato serve un editor classico.</li>
+      <li><strong>Il render richiede tempo e un computer acceso</strong> (o un ambiente cloud). Video lunghi o pieni di effetti ci mettono di più.</li>
+      <li><strong>I materiali non li crea.</strong> Immagini, voce e musica arrivano da altri strumenti: controlla diritti e licenze di ognuno.</li>
+    </ul>
+    <h2>Gli errori più comuni</h2>
+    <ul>
+      <li><strong>Chiedere il video senza copione.</strong> Escono video generici, e le correzioni diventano infinite.</li>
+      <li><strong>Testi troppo lunghi.</strong> Sul telefono una frase deve restare almeno un secondo più qualche decimo per parola, altrimenti non si legge.</li>
+      <li><strong>Guardare solo il file finale.</strong> La griglia dei fotogrammi trova in un colpo gli errori che sfuggono a 25 secondi di visione.</li>
+      <li><strong>Correggere in una sessione nuova.</strong> L'AI non ha il progetto sotto mano e rischia di rifare tutto da capo.</li>
+    </ul>
+    <section class="faq">
+      <h2>Domande frequenti</h2>
+      <h3>Remotion è gratis?</h3>
+      <p>Per una persona, anche per uso commerciale, e per le aziende fino a 3 persone sì: è la Free License. Oltre serve la Company License, a pagamento. Lo dice la pagina ufficiale della licenza di Remotion.</p>
+      <h3>Devo saper programmare per usare Remotion con l'AI?</h3>
+      <p>No, ma devi saper descrivere cosa vuoi vedere e controllare il risultato fotogramma per fotogramma. Il codice lo scrive e lo corregge l'AI.</p>
+      <h3>Posso usare Remotion dal telefono?</h3>
+      <p>Remotion gira su un computer o in un ambiente cloud. Con un agente che lavora nel cloud, come la scheda Code dell'app Claude, puoi chiedere e guardare i video anche dal telefono.</p>
+      <h3>Quanto ci mette a fare un video?</h3>
+      <p>Dipende dalla lunghezza e da quanto è complesso. Nelle prove di Didea un reel di circa 25 secondi con illustrazioni e voce si rende in 3-5 minuti in un ambiente cloud.</p>
+    </section>
+    <section class="cta-box">
+      <h2>Ora prova a farlo tu</h2>
+      <p>Nell'app Didea, il percorso «I tuoi reel, fatti e programmati» ti guida in cinque lezioni dal telefono: dal primo video fatto dall'AI alla bozza pronta sui social. Didea è un corso in italiano su Claude, l'assistente AI di Anthropic.</p>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=it.didea.app">Scarica gratis su Google Play</a>
+    </section>
+    <p class="source">Fonti ufficiali, lette il 12 dicembre 2026: <a href="https://www.remotion.dev/docs/license/faq">License FAQ</a> e <a href="https://www.remotion.dev/docs/license/pricing">Pricing</a> di Remotion, la <a href="https://github.com/remotion-dev/remotion/blob/main/LICENSE.md">licenza su GitHub</a>, <a href="https://www.remotion.dev/docs/ai/coding-agents">Remotion con gli agenti di programmazione</a> e <a href="https://www.remotion.dev/docs/agents/skills">Agent Skills</a>. I tempi di render e il metodo dei reel vengono dalle prove di Didea di dicembre 2026. Prezzi e licenze cambiano: controlla sempre le pagine ufficiali. Leggi anche <a href="/guide/reel-automatici-claude/">Come far pubblicare a Claude un reel ogni settimana</a> e <a href="/guide/app-senza-programmare/">Si può creare un'app con l'AI senza saper programmare?</a></p>
+  </article>
+</main>
+<footer>
+  <div class="wrap">
+    <p><a href="/">Torna a Didea</a> · <a href="/guide/">Tutte le guide</a> · <a href="/guide/scrivere-un-prompt/">Come scrivere un prompt che l'AI capisce</a></p>
+    <p>Didea è un'app indipendente. Non è affiliata, sponsorizzata né approvata da Anthropic. "Claude" è un marchio di Anthropic.</p>
+  </div>
+</footer>
+</body>
+</html>
