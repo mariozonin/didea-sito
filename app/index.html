@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scarica Didea da Google Play</title>
+<meta name="description" content="Didea: lezioni brevi per imparare a usare l'AI. Scaricala gratis da Google Play.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#A8512F">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<style>
+  @font-face { font-family: "Inter"; src: url("/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root { --bg: #FAF8F6; --surface: #FFFFFF; --line: #E5DED7; --text: #2B2420; --text-soft: #6B6058; --accent: #A8512F; --accent-text: #A8512F; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1C1815; --surface: #262019; --line: #3A322B; --text: #F2ECE6; --text-soft: #B7ACA3; --accent-text: #D98A63; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 1.0625rem; line-height: 1.55; }
+  header { background: var(--accent); color: #FFFFFF; padding: 28px 24px 36px; text-align: center; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; color: inherit; text-decoration: none; }
+  .brand svg { width: 34px; height: 34px; fill: currentColor; }
+  h1 { margin: 20px 0 0; font-size: 1.75rem; line-height: 1.15; font-weight: 750; letter-spacing: -0.03em; }
+  .sub { margin: 10px 0 0; opacity: 0.92; }
+  main { flex: 1; width: min(480px, 100%); margin: 0 auto; padding: 32px 24px 48px; text-align: center; }
+  .cta { display: block; padding: 18px 20px; border-radius: 16px; background: var(--accent); color: #FFFFFF; font-weight: 700; font-size: 1.1875rem; text-decoration: none; }
+  .cta:focus-visible, button:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+  .note { margin: 14px 0 0; color: var(--text-soft); font-size: 0.9375rem; }
+  .riserva { margin: 32px 0 0; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+  .riserva p { margin: 0 0 12px; color: var(--text-soft); font-size: 0.9375rem; }
+  button { font: inherit; font-weight: 650; padding: 10px 20px; border-radius: 12px; border: 1px solid var(--accent-text); background: transparent; color: var(--accent-text); cursor: pointer; }
+  .ok { display: block; margin-top: 10px; color: var(--accent-text); font-weight: 600; min-height: 1.5em; }
+  footer { padding: 0 24px 32px; text-align: center; font-size: 0.875rem; color: var(--text-soft); }
+  footer a { color: var(--accent-text); }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/" aria-label="Didea, pagina iniziale">
+    <svg viewBox="7.75 8 25 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.75 9h8a11 11 0 0 1 0 22h-8v-4.5l-4.5 4.5V9zm8 7.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/></svg>
+    Didea
+  </a>
+  <h1>Impara a usare l'AI, 5 minuti al giorno</h1>
+  <p class="sub">Gratis, su Google Play.</p>
+</header>
+<main>
+  <a class="cta" id="play" href="https://play.google.com/store/apps/details?id=it.didea.app">Scarica da Google Play</a>
+  <p class="note" id="nota">Se Google Play non si apre da solo, tocca il pulsante.</p>
+  <div class="riserva">
+    <p>Non si apre neanche così? Copia il link e incollalo in Chrome, oppure tocca i tre puntini in alto e scegli «Apri nel browser».</p>
+    <button type="button" id="copia">Copia il link</button>
+    <span class="ok" id="ok" aria-live="polite"></span>
+  </div>
+</main>
+<footer>
+  <a href="/">Scopri Didea</a> · <a href="/privacy/">Privacy</a>
+</footer>
+<script>
+(function () {
+  var PKG = 'it.didea.app';
+  // Parametri di campagna: dalla pagina (es. ?utm_source=instagram&utm_medium=social&utm_campaign=bio)
+  var q = new URLSearchParams(location.search);
+  var parti = [];
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) {
+    if (q.get(k)) parti.push(k + '=' + q.get(k));
+  });
+  var utm = parti.join('&');
+  var web = 'https://play.google.com/store/apps/details?id=' + PKG + (utm ? '&' + utm : '');
+  var referrer = utm ? '&referrer=' + encodeURIComponent(utm) : '';
+  var intent = 'intent://details?id=' + PKG + referrer +
+    '#Intent;scheme=market;package=com.android.vending;end';
+
+  var android = /Android/i.test(navigator.userAgent);
+  var play = document.getElementById('play');
+  play.href = android ? intent : web;
+  if (!android) document.getElementById('nota').textContent = 'Didea per ora è su Android.';
+
+  // Su Android prova ad aprire subito l'app Play Store
+  if (android) {
+    setTimeout(function () { location.href = intent; }, 300);
+  }
+
+  document.getElementById('copia').addEventListener('click', function () {
+    var ok = document.getElementById('ok');
+    function fatto() { ok.textContent = 'Link copiato.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(web).then(fatto, function () { ok.textContent = web; });
+    } else {
+      ok.textContent = web;
+    }
+  });
+})();
+</script>
+</body>
+</html>
