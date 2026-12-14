@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scarica Didea da Google Play</title>
-<meta name="description" content="Didea: lezioni brevi per imparare a usare l'AI. Scaricala gratis da Google Play.">
+<title>Scarica Didea: Google Play e App Store</title>
+<meta name="description" content="Didea: lezioni brevi per imparare a usare l'AI. Scaricala gratis da Google Play o dall'App Store.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#A8512F">
 <link rel="icon" href="/favicon.png">
@@ -24,9 +24,10 @@
   h1 { margin: 20px 0 0; font-size: 1.75rem; line-height: 1.15; font-weight: 750; letter-spacing: -0.03em; }
   .sub { margin: 10px 0 0; opacity: 0.92; }
   main { flex: 1; width: min(480px, 100%); margin: 0 auto; padding: 32px 24px 48px; text-align: center; }
-  .cta { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 18px 20px; border-radius: 16px; background: var(--accent); color: #FFFFFF; font-weight: 700; font-size: 1.1875rem; text-decoration: none; }
-  .cta svg { width: 26px; height: 26px; fill: currentColor; flex: none; }
-  .cta:focus-visible, button:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+  #pulsanti { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .badge { display: block; line-height: 0; border-radius: 10px; }
+  .badge img { height: 48px; width: auto; }
+  .badge:focus-visible, button:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
   .note { margin: 14px 0 0; color: var(--text-soft); font-size: 0.9375rem; }
   .riserva { margin: 32px 0 0; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
   .riserva p { margin: 0 0 12px; color: var(--text-soft); font-size: 0.9375rem; }
@@ -43,13 +44,16 @@
     Didea
   </a>
   <h1>Impara a usare l'AI, 5 minuti al giorno</h1>
-  <p class="sub">Gratis, su Google Play.</p>
+  <p class="sub">Gratis, su Android e iPhone.</p>
 </header>
 <main>
-  <a class="cta" id="play" href="https://play.google.com/store/apps/details?id=it.didea.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>Scarica da Google Play</a>
+  <div id="pulsanti">
+  <a class="badge" id="play" href="https://play.google.com/store/apps/details?id=it.didea.app"><img src="/img/badge-google-play-it.png" alt="Disponibile su Google Play" width="646" height="192"></a>
+  <a class="badge" id="ios" href="https://apps.apple.com/it/app/id6842642568"><img src="/img/badge-app-store-it.svg" alt="Scarica su App Store" width="120" height="40"></a>
+  </div>
   <p class="note" id="nota">Gratis, senza account e senza pubblicità.</p>
   <div class="riserva">
-    <p>Non si apre neanche così? Copia il link e incollalo in Chrome, oppure tocca i tre puntini in alto e scegli «Apri nel browser».</p>
+    <p>Non si apre neanche così? Copia il link e incollalo nel browser (Chrome o Safari), oppure tocca i tre puntini in alto e scegli «Apri nel browser».</p>
     <button type="button" id="copia">Copia il link</button>
     <span class="ok" id="ok" aria-live="polite"></span>
   </div>
@@ -72,18 +76,27 @@
   var intent = 'intent://details?id=' + PKG + referrer +
     '#Intent;scheme=market;package=com.android.vending;end';
 
-  var android = /Android/i.test(navigator.userAgent);
+  var IOS_URL = 'https://apps.apple.com/it/app/id6842642568';
+  var ua = navigator.userAgent;
+  var android = /Android/i.test(ua);
+  // iPad recenti si presentano come Mac con touch
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var play = document.getElementById('play');
+  var apple = document.getElementById('ios');
   play.href = android ? intent : web;
-  if (!android) document.getElementById('nota').textContent = 'Didea per ora è su Android.';
+  // Per primo il pulsante del proprio telefono; da computer tutti e due, Play prima
+  if (ios) {
+    play.parentNode.insertBefore(apple, play);
+  }
+  var copiabile = ios ? IOS_URL : web;
 
   document.getElementById('copia').addEventListener('click', function () {
     var ok = document.getElementById('ok');
     function fatto() { ok.textContent = 'Link copiato.'; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(web).then(fatto, function () { ok.textContent = web; });
+      navigator.clipboard.writeText(copiabile).then(fatto, function () { ok.textContent = copiabile; });
     } else {
-      ok.textContent = web;
+      ok.textContent = copiabile;
     }
   });
 })();
