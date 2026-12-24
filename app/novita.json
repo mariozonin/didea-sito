@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-24",
+  "items": [
+    {
+      "id": "claude-5-6",
+      "date": "2026-12-21",
+      "assistants": [
+        "claude"
+      ],
+      "title": "Claude: un modello nuovo, anche gratis",
+      "what": "Sonnet 5.6 è disponibile anche nel piano gratuito. Opus 5.6, più potente, richiede un piano a pagamento.",
+      "forYou": "Non devi fare niente. Se una richiesta difficile non era riuscita, è il momento di riprovarla.",
+      "sourceName": "claude.com",
+      "sourceUrl": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6",
+      "lessonId": "basi-chat-07-abitudini-per-i-limiti"
+    },
+    {
+      "id": "chatgpt-voce-live-1-2",
+      "date": "2026-12-18",
+      "assistants": [
+        "chatgpt"
+      ],
+      "title": "ChatGPT: la voce si rinnova",
+      "what": "Una nuova versione della voce e 15 voci in più. Gratis solo audio; la fotocamera e lo schermo si mostrano dal piano Plus.",
+      "forYou": "Per un colloquio o una lingua da praticare basta l'audio.",
+      "sourceName": "openai.com",
+      "sourceUrl": "https://openai.com/products/release-notes/",
+      "lessonId": "chatgpt-04-voce"
+    },
+    {
+      "id": "muse-video-2",
+      "date": "2026-12-16",
+      "assistants": [
+        "muse"
+      ],
+      "title": "Muse: video fino a 30 secondi, con l'audio",
+      "what": "Muse Video 2 crea clip fino a 30 secondi e può unirne più d'una. Meta non dice in quali Paesi è già attivo, né quanti video sono compresi.",
+      "forYou": "Parti da un'immagine che ti convince e chiedi solo cosa si muove: sprechi meno tentativi.",
+      "sourceName": "about.fb.com",
+      "sourceUrl": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+      "lessonId": "bussola-03-immagini-e-video"
+    },
+    {
+      "id": "gemini-agente-non-in-italia",
+      "date": "2026-12-14",
+      "assistants": [
+        "gemini"
+      ],
+      "title": "Gemini: l'agente nuovo non è ancora in Italia",
+      "what": "Google ha presentato un agente che lavora in sottofondo con Gmail e Calendario. Per ora c'è solo in alcuni Paesi, fuori dall'Unione Europea.",
+      "forYou": "Se non lo trovi nell'app, non è un tuo errore. Te lo diciamo qui quando arriva.",
+      "sourceName": "gemini.google",
+      "sourceUrl": "https://gemini.google/release-notes/"
+    },
+    {
+      "id": "gemini-nano-banana-3",
+      "date": "2026-12-08",
+      "assistants": [
+        "gemini"
+      ],
+      "title": "Gemini: ritocchi più precisi alle foto",
+      "what": "Il nuovo modello Nano Banana 3 cambia un solo oggetto lasciando fermo il resto. È per tutti dai 18 anni, con limiti diversi secondo il piano.",
+      "forYou": "Chiedi una modifica alla volta e nomina ciò che non deve cambiare.",
+      "sourceName": "blog.google",
+      "sourceUrl": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+      "lessonId": "gemini-03-modificare-foto"
+    },
+    {
+      "id": "muse-in-europa",
+      "date": "2026-12-07",
+      "assistants": [
+        "muse"
+      ],
+      "title": "Muse è arrivato nell'Unione Europea",
+      "what": "L'assistente di Meta si usa dall'app, dal sito e da WhatsApp, dai 18 anni. Può collegarsi a posta e calendario.",
+      "forYou": "Prima di collegare la posta, scrivi cosa può fare da solo e cosa no.",
+      "sourceName": "about.fb.com",
+      "sourceUrl": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+      "lessonId": "muse-02-quanto-potere"
+    }
+  ]
+}
