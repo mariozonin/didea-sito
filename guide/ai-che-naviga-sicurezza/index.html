@@ -126,14 +126,12 @@
   footer p:last-child { margin-bottom: 0; }
   @media (max-width: 460px) { .wrap { padding: 0 16px; } .cta-box { padding: 24px; } .cta { display: block; text-align: center; } }
 </style>
+<link rel="stylesheet" href="/css/barra.css">
 </head>
 <body>
 <header>
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Didea, pagina iniziale">
-      <svg viewBox="7.75 8 25 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.75 9h8a11 11 0 0 1 0 22h-8v-4.5l-4.5 4.5V9zm8 7.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/></svg>
-      Didea
-    </a>
+    <div class="bar"><a class="brand" href="/" aria-label="Didea, pagina iniziale"><svg viewBox="7.75 8 25 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.75 9h8a11 11 0 0 1 0 22h-8v-4.5l-4.5 4.5V9zm8 7.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/></svg>Didea</a><nav aria-label="Sezioni del sito"><a href="/novita/">Novità</a><a href="/guide/" aria-current="page">Guide</a><a class="scarica" href="/app/">Scarica</a></nav></div>
     <h1>Come usare un'AI che naviga i siti senza farsi ingannare</h1>
     <p class="updated">Aggiornata il 21 dicembre 2026</p>
   </div>
@@ -198,16 +196,16 @@
     <section class="cta-box">
       <h2>Impara a usare l'AI in sicurezza</h2>
       <p>Nell'app Didea trovi lezioni da cinque minuti su come lavorare con Claude, l'assistente AI di Anthropic: cosa può fare, come chiederlo e dove fare attenzione.</p>
-      <div class="store-badges" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><a href="https://play.google.com/store/apps/details?id=it.didea.app" style="line-height:0"><img src="/img/badge-google-play-it.png" alt="Disponibile su Google Play" width="646" height="192" style="height:40px;width:auto"></a><a href="https://apps.apple.com/it/app/id6842642568" style="line-height:0"><img src="/img/badge-app-store-it.svg" alt="Scarica su App Store" width="120" height="40" style="height:40px;width:auto"></a></div>
+      <a class="cta" href="/app/">Scarica l'app</a>
     </section>
 
     <p class="source">Fonti, lette il 20 dicembre 2026: <a href="https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely">Use Claude in Chrome safely</a>, guida ufficiale di Anthropic (anche <a href="https://support.claude.com/it/articles/12902428-usa-claude-in-chrome-in-sicurezza">in italiano</a>); <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">LLM01:2025 Prompt Injection</a>, OWASP Top 10 per le applicazioni LLM. L'esempio delle cuffie viene dai post di Didea. Funzioni, permessi e piani cambiano spesso: controlla sempre le pagine ufficiali. Leggi anche <a href="/guide/scrivere-un-prompt/">Come scrivere un prompt che l'AI capisce</a> e <a href="/guide/app-senza-programmare/">Si può creare un'app con l'AI senza saper programmare?</a>.</p>
   </article>
 </main>
-<footer>
+<footer class="pie">
   <div class="wrap">
-    <p><a href="/">Torna a Didea</a> · <a href="/guide/">Tutte le guide</a> · <a href="/guide/scrivere-un-prompt/">Come scrivere un prompt che l'AI capisce</a></p>
-    <p>Didea è un'app indipendente. Non è affiliata, sponsorizzata né approvata da Anthropic. "Claude" è un marchio di Anthropic.</p>
+    <nav aria-label="Piè di pagina"><a href="/domande/">Domande frequenti</a><a rel="me" href="https://www.instagram.com/didea_app/">Instagram</a><a href="/personaggi/">I personaggi</a><a rel="me" href="https://www.tiktok.com/@didea_app">TikTok</a><a href="/privacy/">Privacy</a><a rel="me" href="https://www.youtube.com/channel/UC89ji389WRVniw-mpnT7nEw">YouTube</a><a href="mailto:didea.app@gmail.com">Scrivici</a></nav>
+    <p>Didea è un'app indipendente, non affiliata, sponsorizzata né approvata da OpenAI, Google, Anthropic o Meta. I nomi delle loro AI sono marchi dei rispettivi proprietari.</p>
   </div>
 </footer>
 </body>
