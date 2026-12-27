@@ -1,0 +1,30 @@
+{
+ "id": "/ferie/",
+ "name": "Ferie 2027 di Didea",
+ "short_name": "Ferie 2027",
+ "description": "I ponti che rendono di più, con le chiusure della tua azienda.",
+ "lang": "it",
+ "start_url": "/ferie/",
+ "scope": "/ferie/",
+ "display": "standalone",
+ "background_color": "#FAF8F6",
+ "theme_color": "#A8512F",
+ "icons": [
+  {
+   "src": "/ferie/icona-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/ferie/icona-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/ferie/icona-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
