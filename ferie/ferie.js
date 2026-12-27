@@ -61,7 +61,7 @@
       for (var x = a; x <= b; x++) fatti[x] = 1;
       blocchi.push([a, b]); lib += b - a + 1;
     });
-    return { f: tot, obbl: obbl, segno: segno, blocchi: blocchi, lib: lib };
+    return { f: tot, obbl: obbl, segno: segno, usati: usati, blocchi: blocchi, lib: lib };
   }
 
   var PONTI = [], validi = {};
@@ -98,8 +98,35 @@
     var q = $("quando"), prima = q.value;
     q.innerHTML = c.blocchi.map(function (b) { return '<option value="' + b[0] + "_" + b[1] + '">' + intervallo(b[0], b[1]) + " (" + plur(b[1] - b[0] + 1, "giorno", "giorni") + ")</option>"; }).join("");
     if ([].some.call(q.options, function (o) { return o.value === prima; })) q.value = prima;
-    $("viaggioVuoto").hidden = c.blocchi.length > 0; $("viaggioSi").hidden = $("condividi").hidden = c.blocchi.length === 0;
+    $("viaggioVuoto").hidden = c.blocchi.length > 0; $("viaggioSi").hidden = $("resSi").hidden = c.blocchi.length === 0; $("resVuoto").hidden = c.blocchi.length > 0; disegnaRes(c);
     richiesta(); salva();
+  }
+  // resoconto: per ogni periodo, i giorni da chiedere e quelli della chiusura
+  function elencoGiorni(l) {
+    var out = [];
+    l.forEach(function (n) { var u = out[out.length - 1]; if (u && n === u[1] + 1) u[1] = n; else out.push([n, n]); });
+    return out.map(function (r) { return r[0] === r[1] ? bello(r[0]) : intervallo(r[0], r[1]); }).join(", ");
+  }
+  function resoconto(c) {
+    return c.blocchi.map(function (b) {
+      var ch = [], az = [], nomi = [];
+      for (var n = b[0]; n <= b[1]; n++) if (c.usati[n]) (c.segno[n] === "az" ? az : ch).push(n);
+      S.periodi.forEach(function (p) { if (giorno(p.a) <= b[1] && giorno(p.b) >= b[0]) nomi.push(p.nome); });
+      return { a: b[0], b: b[1], g: b[1] - b[0] + 1, chiedi: ch, az: az, nomi: nomi };
+    });
+  }
+  function righeRes(r) {
+    var t = [];
+    if (r.chiedi.length) t.push("Da chiedere: " + elencoGiorni(r.chiedi));
+    if (r.az.length) t.push("Chiusura: " + elencoGiorni(r.az));
+    if (!r.chiedi.length && !r.az.length) t.push("Nessun giorno di ferie da usare");
+    return t;
+  }
+  function daChiedere(c) { return c.f - c.obbl; }
+  function disegnaRes(c) {
+    $("resTot").textContent = "Giorni da chiedere: " + daChiedere(c) + "." + (c.obbl ? " In più, " + plur(c.obbl, "giorno", "giorni") + " di chiusura aziendale." : "");
+    $("resNota").textContent = "";
+    $("resLista").innerHTML = resoconto(c).map(function (r) { return "<li><span><strong>" + intervallo(r.a, r.b) + "</strong>" + righeRes(r).map(function (t) { return "<small>" + t + "</small>"; }).join("") + "</span><b>" + plur(r.g, "giorno", "giorni") + "</b></li>"; }).join("");
   }
   function richiesta() {
     var v = $("quando").value.split("_"); if (v.length < 2) return;
@@ -147,6 +174,47 @@
   $("copia").onclick = function () { var b = this, t = $("testo"); function ok() { b.textContent = "Copiata"; setTimeout(function () { b.textContent = "Copia la richiesta"; }, 2000); } function scegli() { var s = getSelection(), r = document.createRange(); r.selectNodeContents(t); s.removeAllRanges(); s.addRange(r); b.textContent = "Selezionata: ora copiala"; } if (navigator.clipboard) navigator.clipboard.writeText(t.textContent).then(ok, scegli); else scegli(); };
   $("azzera").onclick = function () { S.ponti = {}; S.periodi = []; S.giorni = []; aggiorna(); };
 
+  function consegna(blob, nome, testo) {
+    var file = new File([blob], nome, { type: blob.type });
+    function scarica() { var a = document.createElement("a"), u = URL.createObjectURL(blob); a.href = u; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); if (testo) $("resNota").textContent = testo; }
+    if (/Android|iPhone|iPad/.test(navigator.userAgent) && navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file] }).catch(function (e) { if (e.name !== "AbortError") scarica(); }); else scarica();
+  }
+  // calendario: un evento di più giorni per ogni periodo (la fine è il giorno dopo, come vuole il formato)
+  function calendario() {
+    var c = conti(), d = function (n) { return iso(n).replace(/-/g, ""); }, e = function (t) { return t.replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1"); };
+    var ora = new Date().toISOString().replace(/[-:]|\.\d+/g, ""), r = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Didea//Ferie 2027//IT", "CALSCALE:GREGORIAN"];
+    resoconto(c).forEach(function (x) { r.push("BEGIN:VEVENT", "UID:" + d(x.a) + "-" + d(x.b) + "@didea.it", "DTSTAMP:" + ora, "DTSTART;VALUE=DATE:" + d(x.a), "DTEND;VALUE=DATE:" + d(x.b + 1), "SUMMARY:" + e(!x.chiedi.length && x.az.length ? x.nomi[0] : "Ferie"), "DESCRIPTION:" + e(righeRes(x).join(". ")), "TRANSP:OPAQUE", "END:VEVENT"); });
+    r.push("END:VCALENDAR");
+    // righe di al massimo 75 byte
+    return r.map(function (l) { var o = "", n = 0; Array.from(l).forEach(function (k) { var w = new Blob([k]).size; if (n + w > 73) { o += "\r\n "; n = 1; } o += k; n += w; }); return o; }).join("\r\n") + "\r\n";
+  }
+  // PDF scritto a mano, senza librerie: testo in Helvetica, A4
+  function pdf() {
+    var c = conti(), pagine = [], s = "", y = 0, W = { "–": 150 };
+    function cod(t) { return Array.from(t).map(function (k) { var n = W[k] || k.charCodeAt(0); if (n > 255) n = 63; return n === 40 || n === 41 || n === 92 ? "\\" + String.fromCharCode(n) : String.fromCharCode(n); }).join(""); }
+    function txt(t, x, yy, corpo, font, col) { s += "BT /" + font + " " + corpo + " Tf " + col + " rg " + x + " " + yy + " Td (" + cod(t) + ") Tj ET\n"; }
+    function nuova() { if (s) pagine.push(s); s = ""; y = 780; }
+    var SC = "0.17 0.14 0.13", TE = "0.66 0.32 0.18", GR = "0.42 0.38 0.35"; nuova();
+    txt("Ferie 2027", 56, y, 28, "F2", TE); y -= 34;
+    txt("Giorni di ferie da chiedere: " + daChiedere(c), 56, y, 14, "F2", SC); y -= 20;
+    if (c.obbl) { txt("Giorni di chiusura aziendale: " + c.obbl, 56, y, 12, "F1", SC); y -= 18; }
+    y -= 14;
+    resoconto(c).forEach(function (r) {
+      var l = []; righeRes(r).forEach(function (t) { var q = ""; t.split(" ").forEach(function (p) { if ((q + " " + p).length > 82) { l.push(q); q = p; } else q = q ? q + " " + p : p; }); l.push(q); });
+      if (y - 30 - l.length * 16 < 70) nuova();
+      s += "0.87 0.83 0.79 RG 0.8 w 56 " + (y + 20) + " m 539 " + (y + 20) + " l S\n";
+      txt(intervallo(r.a, r.b) + " 2027" + (r.b >= giorno("2028-01-01") ? "/28" : ""), 56, y, 13, "F2", SC); txt(plur(r.g, "giorno", "giorni") + " in tutto", 440, y, 11, "F1", GR); y -= 18;
+      l.forEach(function (t) { txt(t, 56, y, 12, "F1", SC); y -= 16; }); y -= 22;
+    });
+    txt("Weekend e feste non contano come ferie. Fatto con didea.it/ferie", 56, 44, 9, "F1", GR); pagine.push(s);
+    var ob = ["<</Type/Catalog/Pages 2 0 R>>", "<</Type/Pages/Kids[" + pagine.map(function (_, i) { return (5 + i * 2) + " 0 R"; }).join(" ") + "]/Count " + pagine.length + ">>", "<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>", "<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>"];
+    pagine.forEach(function (p, i) { ob.push("<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents " + (6 + i * 2) + " 0 R>>", "<</Length " + p.length + ">>\nstream\n" + p + "\nendstream"); });
+    var o = "%PDF-1.4\n", pos = []; ob.forEach(function (t, i) { pos.push(o.length); o += (i + 1) + " 0 obj\n" + t + "\nendobj\n"; });
+    var x = o.length; o += "xref\n0 " + (ob.length + 1) + "\n0000000000 65535 f \n" + pos.map(function (n) { return ("000000000" + n).slice(-10) + " 00000 n \n"; }).join("") + "trailer\n<</Size " + (ob.length + 1) + "/Root 1 0 R>>\nstartxref\n" + x + "\n%%EOF";
+    return Uint8Array.from(o, function (k) { return k.charCodeAt(0); });
+  }
+  $("pdf").onclick = function () { consegna(new Blob([pdf()], { type: "application/pdf" }), "ferie-2027.pdf", "PDF scaricato: lo trovi nei download."); };
+  $("ics").onclick = function () { var u = URL.createObjectURL(new Blob([calendario()], { type: "text/calendar" })), a = document.createElement("a"); a.href = u; a.download = "ferie-2027.ics"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); $("resNota").textContent = "File scaricato: aprilo e conferma l'aggiunta al calendario."; };
   // immagine da condividere
   function immagine() {
     var c = conti(), t = document.createElement("canvas"), x = t.getContext("2d"), righe = c.blocchi.slice(0, 7); t.width = 1080; t.height = 1350;
@@ -174,6 +242,6 @@
     if (/Instagram|FBAN|FBAV|musical_ly|TikTok/i.test(navigator.userAgent)) { $("installa").hidden = false; $("comeInstalla").textContent = "Per metterla tra le tue app, aprila prima nel browser del telefono: premi i tre puntini in alto e scegli di aprirla nel browser esterno. Poi torna qui."; }
     else if (/iPhone|iPad/.test(navigator.userAgent)) { $("installa").hidden = false; $("comeInstalla").textContent = "Premi il pulsante Condividi del browser, poi «Aggiungi alla schermata Home». Si apre dall'icona, come un'app. I giorni che hai già inserito potresti doverli rimettere."; }
   }
-  window.__ferie = { ponti: calcolaPonti, conti: conti, immagine: immagine };
+  window.__ferie = { ics: calendario, pdf: pdf, ponti: calcolaPonti, conti: conti, immagine: immagine };
   dicoPatrono(); tutto();
 })();
