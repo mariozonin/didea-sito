@@ -125,6 +125,8 @@
   function daChiedere(c) { return c.f - c.obbl; }
   function disegnaRes(c) {
     $("resTot").textContent = "Giorni da chiedere: " + daChiedere(c) + "." + (c.obbl ? " In più, " + plur(c.obbl, "giorno", "giorni") + " di chiusura aziendale." : "");
+    var manca = c.f - S.tot; $("resTroppe").hidden = manca <= 0;
+    $("resTroppe").innerHTML = manca > 0 ? "<strong>" + (manca === 1 ? "Ti manca 1 giorno di ferie." : "Ti mancano " + manca + " giorni di ferie.") + "</strong> Ne hai " + S.tot + ", ne servono " + c.f + (c.obbl ? " con le chiusure aziendali" : "") + ". Togli un ponte prima di mandare la richiesta." : "";
     $("resNota").textContent = ""; $("perCapo").hidden = !daChiedere(c);
     $("resLista").innerHTML = resoconto(c).map(function (r) { return "<li><span><strong>" + intervallo(r.a, r.b) + "</strong>" + righeRes(r).map(function (t) { return "<small>" + t + "</small>"; }).join("") + "</span><b>" + plur(r.g, "giorno", "giorni") + "</b></li>"; }).join("");
   }
@@ -214,7 +216,7 @@
     return Uint8Array.from(o, function (k) { return k.charCodeAt(0); });
   }
   $("firma").value = S.nome; $("firma").oninput = function () { S.nome = this.value.trim(); salva(); };
-  $("pdf").onclick = function () { consegna(new Blob([pdf()], { type: "application/pdf" }), "richiesta-ferie-2027.pdf", "PDF scaricato: lo trovi nei download."); };
+  $("pdf").onclick = function () { consegna(new Blob([pdf()], { type: "application/pdf" }), "richiesta-ferie-2027.pdf", "PDF scaricato: lo trovi nei download." + ($("resTroppe").hidden ? "" : " Attenzione: chiede più giorni di quelli che hai.")); };
   $("ics").onclick = function () { var u = URL.createObjectURL(new Blob([calendario()], { type: "text/calendar" })), a = document.createElement("a"); a.href = u; a.download = "ferie-2027.ics"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); $("resNota").textContent = "File scaricato: aprilo e conferma l'aggiunta al calendario."; };
   // immagine da condividere
   function immagine() {
