@@ -171,7 +171,8 @@
     window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); invito = e; $("installa").hidden = $("btnInstalla").hidden = false; });
     window.addEventListener("appinstalled", function () { $("installa").hidden = true; });
     $("btnInstalla").onclick = function () { if (invito) { invito.prompt(); invito = null; this.hidden = true; $("comeInstalla").textContent = "Se hai cambiato idea, la trovi nel menu del browser: «Aggiungi a schermata Home»."; } };
-    if (/iPhone|iPad/.test(navigator.userAgent)) { $("installa").hidden = false; $("comeInstalla").textContent = "Premi il pulsante Condividi del browser, poi «Aggiungi alla schermata Home». Si apre dall'icona, come un'app. I giorni che hai già inserito potresti doverli rimettere."; }
+    if (/Instagram|FBAN|FBAV|musical_ly|TikTok/i.test(navigator.userAgent)) { $("installa").hidden = false; $("comeInstalla").textContent = "Per metterla tra le tue app, aprila prima nel browser del telefono: premi i tre puntini in alto e scegli di aprirla nel browser esterno. Poi torna qui."; }
+    else if (/iPhone|iPad/.test(navigator.userAgent)) { $("installa").hidden = false; $("comeInstalla").textContent = "Premi il pulsante Condividi del browser, poi «Aggiungi alla schermata Home». Si apre dall'icona, come un'app. I giorni che hai già inserito potresti doverli rimettere."; }
   }
   window.__ferie = { ponti: calcolaPonti, conti: conti, immagine: immagine };
   dicoPatrono(); tutto();
