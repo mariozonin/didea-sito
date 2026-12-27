@@ -1,7 +1,19 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "items": [
+    {
+      "id": "chatgpt-suoni-e-musica",
+      "date": "2026-12-23",
+      "assistants": [
+        "chatgpt"
+      ],
+      "title": "ChatGPT: ora crea suoni e musica",
+      "what": "Effetti, ambienti sonori, musica strumentale e voce parlata, scritti in chat. Solo con i piani a pagamento, da sito e computer. OpenAI non dice se è già attivo in Italia.",
+      "forYou": "Ti serve un sottofondo per un video? Descrivi durata, strumenti e atmosfera. Per le canzoni cantate non va bene.",
+      "sourceName": "didea.it",
+      "sourceUrl": "https://didea.it/novita/chatgpt-suoni-e-musica/"
+    },
     {
       "id": "claude-5-6",
       "date": "2026-12-21",
@@ -52,6 +64,18 @@
       "forYou": "Se non lo trovi nell'app, non è un tuo errore. Te lo diciamo qui quando arriva.",
       "sourceName": "didea.it",
       "sourceUrl": "https://didea.it/novita/gemini-agente-italia/"
+    },
+    {
+      "id": "claude-widget-telefono",
+      "date": "2026-12-14",
+      "assistants": [
+        "claude"
+      ],
+      "title": "Claude: i widget sulla schermata del telefono",
+      "what": "Descrivi un widget nell'app e Claude lo costruisce. È in prova con i piani Pro, Max e Ultra, su iPhone, iPad e Android. Anthropic non dice in quali Paesi.",
+      "forYou": "Parti da una cosa che guardi ogni giorno, come i prossimi impegni. Consuma il tuo limite d'uso anche ad app chiusa.",
+      "sourceName": "didea.it",
+      "sourceUrl": "https://didea.it/novita/claude-widget-telefono/"
     },
     {
       "id": "gemini-nano-banana-3",
