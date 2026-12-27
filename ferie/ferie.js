@@ -5,7 +5,7 @@
   var FESTE = {"01-01":"Capodanno","01-06":"Epifania","03-28":"Pasqua","03-29":"Pasqua","04-25":"Liberazione","05-01":"Festa dei lavoratori","06-02":"2 giugno","08-15":"Ferragosto","10-04":"San Francesco","11-01":"Ognissanti","12-08":"Immacolata","12-25":"Natale","12-26":"Santo Stefano"};
   var CHIAVE = "didea-ferie-2027";
   var $ = function (id) { return document.getElementById(id); };
-  var S = { tot: 22, sab: false, pat: "", ponti: {}, periodi: [], giorni: [], gusti: [], citta: "", budget: "" };
+  var S = { tot: 22, sab: false, pat: "", lavoro: "", ponti: {}, periodi: [], giorni: [], gusti: [], citta: "", budget: "" };
   try { var v = JSON.parse(localStorage.getItem(CHIAVE)); if (v && typeof v === "object") for (var k in S) if (k in v && typeof v[k] === typeof S[k]) S[k] = v[k]; } catch (e) {}
   function salva() { try { localStorage.setItem(CHIAVE, JSON.stringify(S)); } catch (e) {} }
 
@@ -17,7 +17,7 @@
   var intervallo = function (a, b) { var x = bello(a).split(" "), y = bello(b).split(" "); return x[1] === y[1] ? x[0] + "–" + y.join(" ") : x.join(" ") + " – " + y.join(" "); };
   var plur = function (n, uno, tanti) { return n + " " + (n === 1 ? uno : tanti); };
   function esc(t) { var s = document.createElement("span"); s.textContent = t; return s.innerHTML; }
-  function festa(n) { var i = iso(n), anno = i.slice(0, 4), md = i.slice(5); if (S.pat && i === S.pat) return "Patrono"; if ((md === "03-28" || md === "03-29") && +anno !== A) return ""; return FESTE[md] || ""; }
+  function festa(n) { var i = iso(n), anno = i.slice(0, 4), md = i.slice(5); if (FESTE[md] && !((md === "03-28" || md === "03-29") && +anno !== A)) return FESTE[md]; return S.pat && i === S.pat ? "Patrono" : ""; }
   function settimanale(n) { var w = dow(n); return w === 0 || (w === 6 && !S.sab); }
   function riposo(n) { return settimanale(n) || !!festa(n); }
   function estendi(a, b) { while (riposo(a - 1)) a--; while (riposo(b + 1)) b++; return [a, b]; }
@@ -25,7 +25,7 @@
 
   function calcolaPonti() {
     var date = Object.keys(FESTE).map(function (m) { return A + "-" + m; }), viste = {}, out = [];
-    if (S.pat) date.push(S.pat);
+    if (S.pat && date.indexOf(S.pat) < 0) date.push(S.pat);
     date.sort().forEach(function (i) {
       var h = giorno(i), nome = festa(h);
       if (settimanale(h) || i === A + "-01-01" || i.slice(5) > "12-24") return;
@@ -116,8 +116,21 @@
   $("tot").oninput = function () { setTot(this.value); }; $("tot").onblur = function () { this.value = S.tot; }; $("tot").onfocus = function () { this.select(); };
   $("meno").onclick = function () { setTot(S.tot - 1); $("tot").value = S.tot; }; $("piu").onclick = function () { setTot(S.tot + 1); $("tot").value = S.tot; };
   function tutto() { disegnaPonti(); disegnaCal(); aggiorna(); }
-  $("sab").onchange = function () { S.sab = this.checked; tutto(); };
-  $("pat").onchange = function () { S.pat = /^2027-/.test(this.value) ? this.value : ""; tutto(); };
+  $("sab").onchange = function () { S.sab = this.checked; dicoPatrono(); tutto(); };
+  $("pat").onchange = function () { S.pat = /^2027-/.test(this.value) ? this.value : ""; dicoPatrono(); tutto(); };
+  var GIORNI = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
+  var liscio = function (t) { return t.toLowerCase().normalize("NFD").replace(/[^a-z]/g, ""); };
+  function trova(t) { t = liscio(t); if (t === "reggioemilia" || t === "reggionellemilia") t = "reggioemilia"; return t && PATRONI.filter(function (p) { return liscio(p.c) === t; })[0]; }
+  function dicoPatrono() {
+    var p = trova(S.lavoro), e = $("esitoPat"), n = S.pat && giorno(S.pat), t = "";
+    if (n) { var d = new Date(n * G); t = (p && p.d === S.pat ? p.s + ": " : "Patrono: ") + GIORNI[dow(n)] + " " + d.getUTCDate() + " " + MESI[d.getUTCMonth()] + ".";
+      if (FESTE[S.pat.slice(5)]) t += " È già festa nazionale, quindi non cambia i conti."; else if (settimanale(n)) t += " Nel 2027 non ti dà un giorno in più."; if (p && p.dubbio && p.d === S.pat) t += " Qui il giorno può cambiare: controlla con la tua azienda."; }
+    else if (S.lavoro && !p) t = "Questa città non è nell'elenco: scegli tu il giorno.";
+    e.textContent = t; $("cambia").hidden = !n || !$("rigaPat").hidden; if (S.lavoro && !p && document.activeElement !== $("lavoro")) $("rigaPat").hidden = false; $("pat").value = S.pat;
+  }
+  $("citta-elenco").innerHTML = PATRONI.map(function (p) { return '<option value="' + p.c + '">'; }).join(""); $("lavoro").value = S.lavoro;
+  $("lavoro").oninput = $("lavoro").onchange = function (ev) { var v = this.value.trim(), p = trova(v), prima = trova(S.lavoro); if (v !== S.lavoro) { if (p) { S.pat = p.d; $("rigaPat").hidden = true; } else if (prima || !v) S.pat = ""; if (!v) $("rigaPat").hidden = true; S.lavoro = v; } dicoPatrono(); if (ev.type === "change" && v && !p) $("rigaPat").hidden = false; tutto(); };
+  $("cambia").onclick = function () { $("rigaPat").hidden = false; this.hidden = true; $("pat").focus(); };
   $("ponti").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; if (S.ponti[b.dataset.p] === b.dataset.id) delete S.ponti[b.dataset.p]; else S.ponti[b.dataset.p] = b.dataset.id; aggiorna(); };
   $("cal").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; var i = iso(+b.dataset.n), p = S.giorni.indexOf(i); if (p >= 0) S.giorni.splice(p, 1); else if (!b.classList.contains("si") && !b.classList.contains("az")) S.giorni.push(i); aggiorna(); };
   $("dal").onchange = function () { if (this.value && (!$("al").value || $("al").value < this.value)) $("al").value = this.value; };
@@ -152,5 +165,5 @@
     });
   };
   window.__ferie = { ponti: calcolaPonti, conti: conti, immagine: immagine };
-  tutto();
+  dicoPatrono(); tutto();
 })();
