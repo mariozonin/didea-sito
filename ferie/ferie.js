@@ -5,7 +5,7 @@
   var FESTE = {"01-01":"Capodanno","01-06":"Epifania","03-28":"Pasqua","03-29":"Pasqua","04-25":"Liberazione","05-01":"Festa dei lavoratori","06-02":"2 giugno","08-15":"Ferragosto","10-04":"San Francesco","11-01":"Ognissanti","12-08":"Immacolata","12-25":"Natale","12-26":"Santo Stefano"};
   var CHIAVE = "didea-ferie-2027";
   var $ = function (id) { return document.getElementById(id); };
-  var S = { tot: 22, sab: false, pat: "", lavoro: "", ponti: {}, periodi: [], giorni: [], gusti: [], citta: "", budget: "" };
+  var S = { tot: 22, sab: false, pat: "", lavoro: "", nome: "", ponti: {}, periodi: [], giorni: [], gusti: [], citta: "", budget: "" };
   try { var v = JSON.parse(localStorage.getItem(CHIAVE)); if (v && typeof v === "object") for (var k in S) if (k in v && typeof v[k] === typeof S[k]) S[k] = v[k]; } catch (e) {}
   function salva() { try { localStorage.setItem(CHIAVE, JSON.stringify(S)); } catch (e) {} }
 
@@ -125,7 +125,7 @@
   function daChiedere(c) { return c.f - c.obbl; }
   function disegnaRes(c) {
     $("resTot").textContent = "Giorni da chiedere: " + daChiedere(c) + "." + (c.obbl ? " In più, " + plur(c.obbl, "giorno", "giorni") + " di chiusura aziendale." : "");
-    $("resNota").textContent = "";
+    $("resNota").textContent = ""; $("perCapo").hidden = !daChiedere(c);
     $("resLista").innerHTML = resoconto(c).map(function (r) { return "<li><span><strong>" + intervallo(r.a, r.b) + "</strong>" + righeRes(r).map(function (t) { return "<small>" + t + "</small>"; }).join("") + "</span><b>" + plur(r.g, "giorno", "giorni") + "</b></li>"; }).join("");
   }
   function richiesta() {
@@ -195,25 +195,26 @@
     function txt(t, x, yy, corpo, font, col) { s += "BT /" + font + " " + corpo + " Tf " + col + " rg " + x + " " + yy + " Td (" + cod(t) + ") Tj ET\n"; }
     function nuova() { if (s) pagine.push(s); s = ""; y = 780; }
     var SC = "0.17 0.14 0.13", TE = "0.66 0.32 0.18", GR = "0.42 0.38 0.35"; nuova();
-    txt("Ferie 2027", 56, y, 28, "F2", TE); y -= 34;
-    txt("Giorni di ferie da chiedere: " + daChiedere(c), 56, y, 14, "F2", SC); y -= 20;
-    if (c.obbl) { txt("Giorni di chiusura aziendale: " + c.obbl, 56, y, 12, "F1", SC); y -= 18; }
-    y -= 14;
-    resoconto(c).forEach(function (r) {
-      var l = []; righeRes(r).forEach(function (t) { var q = ""; t.split(" ").forEach(function (p) { if ((q + " " + p).length > 82) { l.push(q); q = p; } else q = q ? q + " " + p : p; }); l.push(q); });
-      if (y - 30 - l.length * 16 < 70) nuova();
-      s += "0.87 0.83 0.79 RG 0.8 w 56 " + (y + 20) + " m 539 " + (y + 20) + " l S\n";
-      txt(intervallo(r.a, r.b) + " 2027" + (r.b >= giorno("2028-01-01") ? "/28" : ""), 56, y, 13, "F2", SC); txt(plur(r.g, "giorno", "giorni") + " in tutto", 440, y, 11, "F1", GR); y -= 18;
-      l.forEach(function (t) { txt(t, 56, y, 12, "F1", SC); y -= 16; }); y -= 22;
-    });
-    txt("Weekend e feste non contano come ferie. Fatto con didea.it/ferie", 56, 44, 9, "F1", GR); pagine.push(s);
+    var GG = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"], lungo = function (n) { var d = new Date(n * G); return GG[dow(n)] + " " + d.getUTCDate() + " " + MESI[d.getUTCMonth()]; }, oggi = new Date();
+    txt("Richiesta ferie 2027", 56, y, 26, "F2", TE); y -= 32;
+    if (S.nome) { txt("Nome: " + S.nome, 56, y, 12, "F1", SC); y -= 18; }
+    txt("Data: " + oggi.getDate() + " " + MESI[oggi.getMonth()] + " " + oggi.getFullYear(), 56, y, 12, "F1", SC); y -= 36;
+    // giorni di seguito uniti in un periodo solo, anche a cavallo di un weekend o di una festa
+    var gruppi = [];
+    resoconto(c).forEach(function (r) { r.chiedi.forEach(function (n, i) { var u = gruppi[gruppi.length - 1], unisci = i > 0; if (unisci) for (var k = u.b + 1; k < n; k++) if (!riposo(k)) unisci = false; if (unisci) { u.b = n; u.n++; } else gruppi.push({ a: n, b: n, n: 1 }); }); });
+    function linea() { s += "0.87 0.83 0.79 RG 0.8 w 56 " + y + " m 539 " + y + " l S\n"; }
+    txt("Giorni richiesti", 56, y, 12, "F2", SC); txt("Lavorativi", 455, y, 12, "F2", SC); y -= 10; linea(); y -= 20;
+    gruppi.forEach(function (q) { if (y < 90) nuova(); txt(q.a === q.b ? lungo(q.a) : lungo(q.a) + " – " + lungo(q.b), 56, y, 12, "F1", SC); txt(plur(q.n, "giorno", "giorni"), 455, y, 12, "F1", SC); y -= 10; linea(); y -= 20; });
+    txt("Totale", 56, y, 14, "F2", SC); txt(plur(daChiedere(c), "giorno", "giorni"), 455, y, 14, "F2", SC);
+    txt("Weekend, feste e chiusure aziendali non sono contati. Fatto con didea.it/ferie", 56, 44, 9, "F1", GR); pagine.push(s);
     var ob = ["<</Type/Catalog/Pages 2 0 R>>", "<</Type/Pages/Kids[" + pagine.map(function (_, i) { return (5 + i * 2) + " 0 R"; }).join(" ") + "]/Count " + pagine.length + ">>", "<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>", "<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>"];
     pagine.forEach(function (p, i) { ob.push("<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents " + (6 + i * 2) + " 0 R>>", "<</Length " + p.length + ">>\nstream\n" + p + "\nendstream"); });
     var o = "%PDF-1.4\n", pos = []; ob.forEach(function (t, i) { pos.push(o.length); o += (i + 1) + " 0 obj\n" + t + "\nendobj\n"; });
     var x = o.length; o += "xref\n0 " + (ob.length + 1) + "\n0000000000 65535 f \n" + pos.map(function (n) { return ("000000000" + n).slice(-10) + " 00000 n \n"; }).join("") + "trailer\n<</Size " + (ob.length + 1) + "/Root 1 0 R>>\nstartxref\n" + x + "\n%%EOF";
     return Uint8Array.from(o, function (k) { return k.charCodeAt(0); });
   }
-  $("pdf").onclick = function () { consegna(new Blob([pdf()], { type: "application/pdf" }), "ferie-2027.pdf", "PDF scaricato: lo trovi nei download."); };
+  $("firma").value = S.nome; $("firma").oninput = function () { S.nome = this.value.trim(); salva(); };
+  $("pdf").onclick = function () { consegna(new Blob([pdf()], { type: "application/pdf" }), "richiesta-ferie-2027.pdf", "PDF scaricato: lo trovi nei download."); };
   $("ics").onclick = function () { var u = URL.createObjectURL(new Blob([calendario()], { type: "text/calendar" })), a = document.createElement("a"); a.href = u; a.download = "ferie-2027.ics"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); $("resNota").textContent = "File scaricato: aprilo e conferma l'aggiunta al calendario."; };
   // immagine da condividere
   function immagine() {
