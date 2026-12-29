@@ -1,7 +1,19 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-29",
   "items": [
+    {
+      "id": "muse-rete-muse",
+      "date": "2026-12-21",
+      "assistants": [
+        "muse"
+      ],
+      "title": "Rete Muse: il tuo Muse parla con quello degli altri",
+      "what": "Marta chiede al suo Muse di ricordare ad Andrea di prenderla in stazione. Il Muse di Andrea lo segna nel suo calendario. È successo davvero, in Italia.",
+      "forYou": "Appena vi collegate, scrivigli di chiederti prima di mettere impegni in calendario.",
+      "sourceName": "didea.it",
+      "sourceUrl": "https://didea.it/novita/muse-rete-muse/"
+    },
     {
       "id": "chatgpt-suoni-e-musica",
       "date": "2026-12-23",
