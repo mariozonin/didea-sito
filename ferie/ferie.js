@@ -49,7 +49,8 @@
 
   function conti() {
     var usati = {}, segno = {}, gratis = {}, tutti = [], n;
-    S.periodi.forEach(function (p) { for (n = giorno(p.a); n <= giorno(p.b); n++) { segno[n] = "az"; if (!p.scala) gratis[n] = 1; tutti.push(n); } });
+    S.periodi.forEach(function (p) { if (!p.mio) for (n = giorno(p.a); n <= giorno(p.b); n++) { segno[n] = "az"; if (!p.scala) gratis[n] = 1; tutti.push(n); } });
+    S.periodi.forEach(function (p) { if (p.mio) for (n = giorno(p.a); n <= giorno(p.b); n++) { segno[n] = segno[n] || "si"; tutti.push(n); } });
     Object.keys(S.ponti).forEach(function (k) { if (!validi[k + "|" + S.ponti[k]]) return; var x = S.ponti[k].split("_"); for (n = giorno(x[0]); n <= giorno(x[1]); n++) { segno[n] = segno[n] || "si"; tutti.push(n); } });
     S.giorni.forEach(function (i) { n = giorno(i); segno[n] = segno[n] || "si"; tutti.push(n); });
     var obbl = 0, tot = 0;
@@ -93,7 +94,7 @@
     document.querySelectorAll("#cal [data-n]").forEach(function (b) { var s = c.segno[b.dataset.n]; b.classList.toggle("si", s === "si"); b.classList.toggle("az", s === "az"); });
     $("elenco").innerHTML = S.periodi.map(function (p, i) {
       var f = ferieTra(giorno(p.a), giorno(p.b));
-      return "<li><span><strong>" + esc(p.nome) + "</strong><small>" + intervallo(giorno(p.a), giorno(p.b)) + " · " + (p.scala ? plur(f, "giorno di ferie", "giorni di ferie") : "non tocca le tue ferie") + '</small></span><button type="button" data-via="' + i + '" aria-label="Togli ' + esc(p.nome).replace(/"/g, "&quot;") + '">Togli</button></li>';
+      return "<li><span><strong>" + esc(p.nome) + "</strong><small>" + intervallo(giorno(p.a), giorno(p.b)) + " · " + (p.mio ? plur(f, "giorno", "giorni") + " da chiedere" : p.scala ? plur(f, "giorno di ferie", "giorni di ferie") : "non tocca le tue ferie") + '</small></span><button type="button" data-via="' + i + '" aria-label="Togli ' + esc(p.nome).replace(/"/g, "&quot;") + '">Togli</button></li>';
     }).join("");
     var q = $("quando"), prima = q.value;
     q.innerHTML = c.blocchi.map(function (b) { return '<option value="' + b[0] + "_" + b[1] + '">' + intervallo(b[0], b[1]) + " (" + plur(b[1] - b[0] + 1, "giorno", "giorni") + ")</option>"; }).join("");
@@ -111,7 +112,7 @@
     return c.blocchi.map(function (b) {
       var ch = [], az = [], nomi = [];
       for (var n = b[0]; n <= b[1]; n++) if (c.usati[n]) (c.segno[n] === "az" ? az : ch).push(n);
-      S.periodi.forEach(function (p) { if (giorno(p.a) <= b[1] && giorno(p.b) >= b[0]) nomi.push(p.nome); });
+      S.periodi.forEach(function (p) { if (!p.mio && giorno(p.a) <= b[1] && giorno(p.b) >= b[0]) nomi.push(p.nome); });
       return { a: b[0], b: b[1], g: b[1] - b[0] + 1, chiedi: ch, az: az, nomi: nomi };
     });
   }
@@ -163,12 +164,13 @@
   $("ponti").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; if (S.ponti[b.dataset.p] === b.dataset.id) delete S.ponti[b.dataset.p]; else S.ponti[b.dataset.p] = b.dataset.id; aggiorna(); };
   $("cal").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; var i = iso(+b.dataset.n), p = S.giorni.indexOf(i); if (p >= 0) S.giorni.splice(p, 1); else if (!b.classList.contains("si") && !b.classList.contains("az")) S.giorni.push(i); aggiorna(); };
   $("dal").onchange = function () { if (this.value && (!$("al").value || $("al").value < this.value)) $("al").value = this.value; };
+  $("tipo").onchange = function () { $("rigaScala").hidden = this.value === "mio"; };
   $("nuovo").onsubmit = function (e) {
-    e.preventDefault(); var a = $("dal").value, b = $("al").value, er = $("errore");
-    er.textContent = !a || !b ? "Scegli il primo e l'ultimo giorno." : a.slice(0, 4) !== "2027" || b.slice(0, 4) !== "2027" ? "Per ora la pagina vale solo per il 2027." : b < a ? "L'ultimo giorno viene prima del primo." : "";
+    e.preventDefault(); var a = $("dal").value, b = $("al").value, er = $("errore"), mio = $("tipo").value === "mio";
+    er.textContent = !$("tipo").value ? "Scegli chi decide questi giorni." : !a || !b ? "Scegli il primo e l'ultimo giorno." : a.slice(0, 4) !== "2027" || b.slice(0, 4) !== "2027" ? "Per ora la pagina vale solo per il 2027." : b < a ? "L'ultimo giorno viene prima del primo." : "";
     if (er.textContent) return;
-    S.periodi.push({ nome: $("nome").value.trim().slice(0, 40) || "Chiusura aziendale", a: a, b: b, scala: $("scala").checked });
-    S.periodi.sort(function (x, y) { return x.a < y.a ? -1 : 1; }); $("nome").value = $("dal").value = $("al").value = ""; aggiorna();
+    S.periodi.push({ nome: $("nome").value.trim().slice(0, 40) || (mio ? "Ferie mie" : "Chiusura aziendale"), a: a, b: b, scala: mio || $("scala").checked, mio: mio });
+    S.periodi.sort(function (x, y) { return x.a < y.a ? -1 : 1; }); $("tipo").value = $("nome").value = $("dal").value = $("al").value = ""; $("rigaScala").hidden = false; aggiorna();
   };
   $("elenco").onclick = function (e) { var b = e.target.closest("[data-via]"); if (b) { S.periodi.splice(+b.dataset.via, 1); aggiorna(); } };
   $("gusti").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", S.gusti.indexOf(b.textContent) >= 0); b.onclick = function () { var i = S.gusti.indexOf(b.textContent); if (i >= 0) S.gusti.splice(i, 1); else S.gusti.push(b.textContent); b.setAttribute("aria-pressed", i < 0); richiesta(); salva(); }; });
